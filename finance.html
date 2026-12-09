@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Finance Tracker | Muhammad Ruyat</title>
+<meta name="description" content="Pencatat pemasukan dan pengeluaran dengan grafik per kategori dan insight otomatis. Data tersimpan di browser.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Space Grotesk', system-ui, sans-serif; background: #09090b; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .panel { background: #111114; border: 1px solid #27272a; border-radius: .75rem; }
+  .field { width: 100%; background: #09090b; border: 1px solid #27272a; border-radius: .5rem; padding: .6rem .8rem; color: #e4e4e7; font-size: .9rem; }
+  .field:focus { outline: 2px solid #67e8f9; outline-offset: 1px; border-color: #67e8f9; }
+  .field::placeholder { color: #52525b; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; border-radius: .4rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="text-zinc-300 antialiased min-h-screen">
+
+<div class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
+
+  <!-- ===== HEADER ===== -->
+  <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <div>
+      <a href="./index.html" class="mono text-xs text-zinc-500 hover:text-cyan-300">&larr; Kembali ke portofolio</a>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2">Smart Finance Tracker</h1>
+      <p class="text-zinc-400 text-sm mt-1">Catat pemasukan dan pengeluaran, lalu lihat uangnya paling banyak habis di mana.</p>
+    </div>
+    <p id="todayLabel" class="mono text-xs text-zinc-500"></p>
+  </header>
+
+  <!-- ===== RINGKASAN ===== -->
+  <section class="panel grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-800 mb-6" aria-label="Ringkasan keuangan">
+    <div class="p-5">
+      <p class="text-zinc-500 text-xs uppercase tracking-wider">Saldo</p>
+      <p id="totalBalance" class="mono tabular-nums text-3xl font-medium text-white mt-2 break-words">Rp 0</p>
+    </div>
+    <div class="p-5">
+      <p class="text-zinc-500 text-xs uppercase tracking-wider">Pemasukan</p>
+      <p id="totalIncome" class="mono tabular-nums text-2xl text-emerald-400 mt-2 break-words">Rp 0</p>
+    </div>
+    <div class="p-5">
+      <p class="text-zinc-500 text-xs uppercase tracking-wider">Pengeluaran</p>
+      <p id="totalExpense" class="mono tabular-nums text-2xl text-rose-400 mt-2 break-words">Rp 0</p>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+    <!-- ===== KIRI: FORM + INSIGHT ===== -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <section class="panel p-5">
+        <h2 class="font-semibold text-white mb-4">Tambah transaksi</h2>
+        <form id="txForm" class="space-y-3" novalidate>
+          <div>
+            <label for="name" class="block text-xs text-zinc-400 mb-1">Nama transaksi</label>
+            <input id="name" class="field" type="text" placeholder="Contoh: Makan siang" maxlength="40" required>
+          </div>
+          <div>
+            <label for="amount" class="block text-xs text-zinc-400 mb-1">Nominal (Rp)</label>
+            <input id="amount" class="field" type="number" min="1" step="1" inputmode="numeric" placeholder="25000" required>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="category" class="block text-xs text-zinc-400 mb-1">Kategori</label>
+              <select id="category" class="field">
+                <option>Makanan</option>
+                <option>Transportasi</option>
+                <option>Hiburan</option>
+                <option>Tagihan</option>
+                <option>Gaji/Pemasukan</option>
+              </select>
+            </div>
+            <div>
+              <label for="type" class="block text-xs text-zinc-400 mb-1">Tipe</label>
+              <select id="type" class="field">
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+              </select>
+            </div>
+          </div>
+          <p id="formError" class="text-rose-400 text-xs min-h-[1rem]"></p>
+          <button type="submit" class="w-full bg-cyan-300 hover:bg-cyan-200 text-zinc-950 font-semibold rounded-lg py-2.5 transition-colors">
+            Simpan transaksi
+          </button>
+        </form>
+      </section>
+
+      <section class="panel p-5">
+        <div class="flex items-center justify-between mb-3 gap-3">
+          <h2 class="font-semibold text-white">Smart AI Insight</h2>
+          <span id="insightBadge" class="mono text-xs px-2.5 py-1 rounded-full border border-zinc-700 text-zinc-400">-</span>
+        </div>
+        <p id="insightTitle" class="font-medium text-white"></p>
+        <p id="insightText" class="text-sm text-zinc-400 mt-1 leading-relaxed"></p>
+        <p id="insightExtra" class="text-sm text-zinc-500 mt-3 pt-3 border-t border-zinc-800 leading-relaxed empty:hidden"></p>
+      </section>
+    </div>
+
+    <!-- ===== KANAN: GRAFIK + RIWAYAT ===== -->
+    <div class="lg:col-span-3 space-y-6">
+
+      <section class="panel p-5">
+        <h2 class="font-semibold text-white mb-4">Pengeluaran per kategori</h2>
+        <div class="relative h-64">
+          <canvas id="expenseChart" aria-label="Grafik donat pengeluaran per kategori" role="img"></canvas>
+          <p id="chartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-zinc-500 text-sm text-center px-6">
+            Belum ada pengeluaran. Tambahkan satu untuk melihat grafiknya.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-white">Riwayat transaksi</h2>
+          <button id="resetBtn" class="text-xs text-zinc-400 border border-zinc-700 hover:border-rose-500/60 hover:text-rose-300 rounded-md px-3 py-1.5 transition-colors">
+            Reset semua data
+          </button>
+        </div>
+        <ul id="txList" class="divide-y divide-zinc-800 max-h-96 overflow-y-auto"></ul>
+        <p id="listEmpty" class="hidden text-zinc-500 text-sm text-center py-8">Belum ada transaksi. Isi formulir di samping untuk mulai mencatat.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="text-center text-zinc-600 text-xs mt-10">Data disimpan di browser (localStorage) dan tidak dikirim ke server mana pun.</footer>
+</div>
+
+<script>
+/* =====================================================
+   1. KONFIGURASI & DATA AWAL
+   ===================================================== */
+const STORAGE_KEY = 'smart_finance_transactions_v1';
+
+// Warna tiap kategori untuk grafik donat (sengaja dibuat kalem)
+const CATEGORY_COLORS = {
+  'Makanan': '#e0a458',
+  'Transportasi': '#6fb3c8',
+  'Hiburan': '#9a8fd1',
+  'Tagihan': '#d9786c',
+  'Gaji/Pemasukan': '#6b7280'
+};
+
+// Tanggal "n hari yang lalu" dalam format YYYY-MM-DD
+function daysAgo(n) {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+// Data contoh saat aplikasi pertama kali dibuka
+function getDummyData() {
+  return [
+    { id: 1, name: 'Gaji bulanan',        amount: 8500000, category: 'Gaji/Pemasukan', type: 'income',  date: daysAgo(6) },
+    { id: 2, name: 'Bayar listrik & internet', amount: 1250000, category: 'Tagihan',   type: 'expense', date: daysAgo(5) },
+    { id: 3, name: 'Belanja makan mingguan',   amount: 1100000, category: 'Makanan',   type: 'expense', date: daysAgo(3) },
+    { id: 4, name: 'Bensin & parkir',          amount: 450000,  category: 'Transportasi', type: 'expense', date: daysAgo(2) },
+    { id: 5, name: 'Langganan streaming',      amount: 186000,  category: 'Hiburan',   type: 'expense', date: daysAgo(1) }
+  ];
+}
+
+/* =====================================================
+   2. STATE & LOCALSTORAGE
+   ===================================================== */
+let transactions = loadTransactions();
+
+function loadTransactions() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) {
+      const dummy = getDummyData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dummy));
+      return dummy;
+    }
+    return JSON.parse(raw);
+  } catch (e) {
+    return getDummyData(); // jika localStorage diblokir/rusak
+  }
+}
+
+function saveTransactions() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions)); } catch (e) {}
+}
+
+/* =====================================================
+   3. FUNGSI BANTU
+   ===================================================== */
+const rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const formatDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+const escapeHTML = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function getTotals() {
+  let income = 0, expense = 0;
+  transactions.forEach(t => (t.type === 'income' ? income += t.amount : expense += t.amount));
+  return { income, expense, balance: income - expense };
+}
+
+function getExpenseByCategory() {
+  const result = {};
+  transactions.filter(t => t.type === 'expense').forEach(t => {
+    result[t.category] = (result[t.category] || 0) + t.amount;
+  });
+  return result;
+}
+
+/* =====================================================
+   4. RENDER RINGKASAN
+   ===================================================== */
+function renderSummary() {
+  const { income, expense, balance } = getTotals();
+  document.getElementById('totalBalance').textContent = rupiah(balance);
+  document.getElementById('totalIncome').textContent = rupiah(income);
+  document.getElementById('totalExpense').textContent = rupiah(expense);
+  // Saldo negatif diberi warna merah
+  document.getElementById('totalBalance').className =
+    'mono tabular-nums text-3xl font-medium mt-2 break-words ' + (balance < 0 ? 'text-rose-400' : 'text-white');
+}
+
+/* =====================================================
+   5. RENDER RIWAYAT TRANSAKSI
+   ===================================================== */
+function renderList() {
+  const list = document.getElementById('txList');
+  document.getElementById('listEmpty').classList.toggle('hidden', transactions.length > 0);
+
+  // Urutkan dari yang terbaru (tanggal, lalu id)
+  const sorted = [...transactions].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+  list.innerHTML = sorted.map(t => {
+    const isIncome = t.type === 'income';
+    return `
+    <li class="flex items-center gap-3 py-3">
+      <span class="w-2 h-2 rounded-full shrink-0" style="background:${CATEGORY_COLORS[t.category] || '#6b7280'}"></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-medium text-white truncate">${escapeHTML(t.name)}</p>
+        <p class="text-xs text-zinc-500">${t.category}, ${formatDate(t.date)}</p>
+      </div>
+      <p class="mono tabular-nums text-sm whitespace-nowrap ${isIncome ? 'text-emerald-400' : 'text-rose-400'}">
+        ${isIncome ? '+' : '-'} ${rupiah(t.amount)}
+      </p>
+      <button data-id="${t.id}" class="delete-btn text-zinc-600 hover:text-rose-400 p-1.5 rounded-md transition-colors" aria-label="Hapus ${escapeHTML(t.name)}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>
+      </button>
+    </li>`;
+  }).join('');
+}
+
+/* =====================================================
+   6. GRAFIK DONAT (CHART.JS)
+   ===================================================== */
+Chart.defaults.color = '#a1a1aa';
+Chart.defaults.font.family = "'Space Grotesk', sans-serif";
+
+const chart = new Chart(document.getElementById('expenseChart'), {
+  type: 'doughnut',
+  data: { labels: [], datasets: [{ data: [], backgroundColor: [], borderColor: '#111114', borderWidth: 3 }] },
+  options: {
+    maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${rupiah(ctx.parsed)}` } }
+    }
+  }
+});
+
+function renderChart() {
+  const byCat = getExpenseByCategory();
+  const labels = Object.keys(byCat);
+  chart.data.labels = labels;
+  chart.data.datasets[0].data = labels.map(l => byCat[l]);
+  chart.data.datasets[0].backgroundColor = labels.map(l => CATEGORY_COLORS[l] || '#6b7280');
+  chart.update();
+  document.getElementById('chartEmpty').classList.toggle('hidden', labels.length > 0);
+}
+
+/* =====================================================
+   7. SMART AI INSIGHT (LOGIKA ANALISIS)
+   Membaca rasio pengeluaran : pemasukan, lalu memilih komentar.
+   ===================================================== */
+function renderInsight() {
+  const { income, expense, balance } = getTotals();
+  const byCat = getExpenseByCategory();
+  const badge = document.getElementById('insightBadge');
+  const title = document.getElementById('insightTitle');
+  const text = document.getElementById('insightText');
+  const extra = document.getElementById('insightExtra');
+
+  const set = (label, color, t, body) => {
+    badge.textContent = label;
+    badge.className = 'mono text-xs px-2.5 py-1 rounded-full border ' + color;
+    title.textContent = t;
+    text.textContent = body;
+  };
+  const GOOD = 'border-emerald-500/40 text-emerald-300';
+  const WARN = 'border-amber-500/40 text-amber-300';
+  const BAD = 'border-rose-500/40 text-rose-300';
+
+  extra.textContent = '';
+
+  // Kasus 1: belum ada data sama sekali
+  if (income === 0 && expense === 0) {
+    set('Menunggu data', 'border-zinc-700 text-zinc-400', 'Belum ada yang dianalisis',
+      'Catat pemasukan dan pengeluaran pertamamu, nanti analisisnya muncul di sini.');
+    return;
+  }
+  // Kasus 2: ada pengeluaran tapi belum ada pemasukan
+  if (income === 0) {
+    set('Perlu perhatian', BAD, 'Belum ada pemasukan tercatat',
+      `Pengeluaranmu sudah ${rupiah(expense)}, tapi belum ada pemasukan yang dicatat. Tambahkan dulu supaya analisisnya masuk akal.`);
+    return;
+  }
+
+  const ratio = (expense / income) * 100;
+  const pct = Math.round(ratio);
+
+  if (ratio > 100) {
+    set('Defisit', BAD, 'Pengeluaran melebihi pemasukan',
+      `Pengeluaranmu ${pct}% dari pemasukan, kurang ${rupiah(Math.abs(balance))}. Tunda pembelian yang tidak mendesak dan cek pos terbesar dulu.`);
+  } else if (ratio > 80) {
+    set('Waspada', WARN, 'Ruang gerak keuanganmu sempit',
+      `${pct}% pemasukan sudah terpakai. Sisa ${rupiah(balance)} tipis kalau ada kebutuhan mendadak, coba tahan pengeluaran sampai periode berikutnya.`);
+  } else if (ratio > 60) {
+    set('Cukup sehat', WARN, 'Masih terkendali, tapi bisa lebih baik',
+      `Kamu memakai ${pct}% pemasukan. Kalau bisa ditekan di bawah 60%, tabungan dan dana darurat akan terkumpul lebih cepat.`);
+  } else if (ratio > 30) {
+    set('Sehat', GOOD, 'Keuanganmu seimbang',
+      `Pengeluaran baru ${pct}% dari pemasukan. Sisa ${rupiah(balance)} bisa dialokasikan ke tabungan atau investasi.`);
+  } else {
+    set('Sangat sehat', GOOD, 'Rasio pengeluaran rendah',
+      `Hanya ${pct}% pemasukan yang terpakai. Sisa ${rupiah(balance)} sebaiknya dialokasikan ke dana darurat atau investasi.`);
+  }
+
+  // Tambahan: komentar untuk kategori pengeluaran terbesar
+  const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  if (entries.length > 0) {
+    const [topName, topValue] = entries[0];
+    const share = Math.round((topValue / expense) * 100);
+    let note = `Pos terbesar: ${topName} (${share}% dari total pengeluaran).`;
+    if (topName === 'Hiburan' && share > 30) note += ' Porsi hiburan cukup besar, ini pos yang paling mudah dipangkas.';
+    else if (topName === 'Makanan' && share > 40) note += ' Masak sendiri lebih sering bisa membantu menekan angka ini.';
+    else if (topName === 'Tagihan' && share > 40) note += ' Tagihan masih mendominasi, cek apakah ada langganan yang sudah tidak dipakai.';
+    extra.textContent = note;
+  }
+}
+
+/* =====================================================
+   8. RENDER SEMUA BAGIAN SEKALIGUS
+   ===================================================== */
+function renderAll() {
+  renderSummary();
+  renderList();
+  renderChart();
+  renderInsight();
+}
+
+/* =====================================================
+   9. EVENT: TAMBAH TRANSAKSI
+   ===================================================== */
+document.getElementById('txForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const amount = Number(document.getElementById('amount').value);
+  const category = document.getElementById('category').value;
+  const type = document.getElementById('type').value;
+  const errorEl = document.getElementById('formError');
+
+  if (!name) { errorEl.textContent = 'Nama transaksi wajib diisi.'; return; }
+  if (!amount || amount <= 0) { errorEl.textContent = 'Nominal harus lebih dari 0.'; return; }
+  errorEl.textContent = '';
+
+  transactions.push({
+    id: Date.now(),
+    name, amount, category, type,
+    date: new Date().toISOString().slice(0, 10)
+  });
+
+  saveTransactions();
+  renderAll();
+  e.target.reset();
+  document.getElementById('name').focus();
+});
+
+// Kategori "Gaji/Pemasukan" otomatis mengubah tipe jadi Pemasukan, supaya tidak salah input
+document.getElementById('category').addEventListener('change', e => {
+  document.getElementById('type').value = e.target.value === 'Gaji/Pemasukan' ? 'income' : 'expense';
+});
+
+/* =====================================================
+   10. EVENT: HAPUS & RESET
+   ===================================================== */
+document.getElementById('txList').addEventListener('click', e => {
+  const btn = e.target.closest('.delete-btn');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  transactions = transactions.filter(t => t.id !== id);
+  saveTransactions();
+  renderAll();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Hapus semua transaksi? Tindakan ini tidak bisa dibatalkan.')) {
+    transactions = [];
+    saveTransactions();
+    renderAll();
+  }
+});
+
+/* =====================================================
+   11. MULAI APLIKASI
+   ===================================================== */
+document.getElementById('todayLabel').textContent =
+  new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+renderAll();
+</script>
+</body>
+</html>

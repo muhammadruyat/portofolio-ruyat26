@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive AI Prompt Builder | Muhammad Ruyat</title>
+<meta name="description" content="Susun prompt AI dari potongan kecil: peran, tugas, konteks, nada, dan format. Hasilnya langsung tersusun dan bisa disalin.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Space Grotesk', system-ui, sans-serif; background: #09090b; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .panel { background: #111114; border: 1px solid #27272a; border-radius: .75rem; }
+  .field { width: 100%; background: #09090b; border: 1px solid #27272a; border-radius: .5rem; padding: .6rem .8rem; color: #e4e4e7; font-size: .9rem; }
+  .field::placeholder { color: #52525b; }
+  .field:focus { outline: 2px solid #67e8f9; outline-offset: 1px; border-color: #67e8f9; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; border-radius: .4rem; }
+  /* Chip pilihan: yang aktif diberi border cyan dan latar sedikit lebih terang */
+  .chip { border: 1px solid #3f3f46; border-radius: .5rem; padding: .35rem .8rem; font-size: .82rem; color: #d4d4d8; transition: border-color .15s, background .15s; }
+  .chip:hover { border-color: #71717a; }
+  .chip[aria-pressed="true"] { background: #27272a; border-color: #67e8f9; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="text-zinc-300 antialiased min-h-screen">
+<div class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
+
+  <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <a href="./index.html" class="mono text-xs text-zinc-500 hover:text-cyan-300">&larr; Kembali ke portofolio</a>
+      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2">AI Prompt Builder</h1>
+      <p class="text-zinc-400 text-sm mt-2 max-w-xl">Susun prompt dari bagian-bagian kecil: peran, tugas, konteks, dan format. Hasilnya langsung muncul di sebelah kanan.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2" aria-label="Contoh cepat">
+      <span class="mono text-xs text-zinc-500 mr-1">Contoh:</span>
+      <span id="presets" class="flex flex-wrap gap-2"></span>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- ===== FORM ===== -->
+    <section class="panel p-5 sm:p-6 space-y-6">
+      <div>
+        <h2 class="text-sm font-semibold text-white mb-2">Peran AI</h2>
+        <div id="roleChips" class="flex flex-wrap gap-2 mb-2"></div>
+        <input id="roleCustom" class="field" type="text" placeholder="Atau tulis sendiri, mis. Dosen Algoritma" maxlength="60" aria-label="Peran buatan sendiri">
+      </div>
+
+      <div>
+        <label for="task" class="text-sm font-semibold text-white block mb-2">Tugas utama</label>
+        <textarea id="task" class="field" rows="2" placeholder="Apa yang kamu mau AI kerjakan? Mis. Jelaskan konsep closure di JavaScript"></textarea>
+      </div>
+
+      <div>
+        <label for="context" class="text-sm font-semibold text-white block mb-2">Konteks <span class="text-zinc-500 font-normal">(opsional)</span></label>
+        <textarea id="context" class="field" rows="3" placeholder="Latar belakang, data, atau kondisi yang perlu AI ketahui"></textarea>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold text-white mb-2">Nada</h2>
+        <div id="toneChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold text-white mb-2">Format keluaran</h2>
+        <div id="formatChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold text-white mb-2">Panjang jawaban</h2>
+        <div id="lengthChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold text-white mb-2">Aturan tambahan</h2>
+        <div id="ruleChips" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ===== HASIL ===== -->
+    <section class="lg:sticky lg:top-6 self-start">
+      <div class="panel p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3 gap-3">
+          <h2 class="text-sm font-semibold text-white">Prompt kamu</h2>
+          <span id="stats" class="mono text-xs text-zinc-500">0 kata</span>
+        </div>
+
+        <div class="mb-4">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-zinc-400">Kelengkapan</span>
+            <span id="scoreLabel" class="mono text-cyan-300">0 dari 6</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+            <div id="scoreBar" class="h-full bg-cyan-300 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <p id="scoreHint" class="text-xs text-zinc-500 mt-2"></p>
+        </div>
+
+        <pre id="output" class="mono text-[13px] leading-relaxed text-zinc-200 bg-zinc-950 border border-zinc-800 rounded-lg p-4 whitespace-pre-wrap break-words min-h-[14rem] max-h-[26rem] overflow-y-auto"></pre>
+
+        <div class="flex flex-wrap gap-3 mt-4">
+          <button id="copyBtn" type="button" class="bg-cyan-300 hover:bg-cyan-200 text-zinc-950 font-semibold rounded-lg px-5 py-2.5 transition-colors">Salin prompt</button>
+          <button id="resetBtn" type="button" class="border border-zinc-700 text-zinc-200 rounded-lg px-5 py-2.5 hover:bg-zinc-800 transition-colors">Kosongkan</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="text-center text-zinc-600 text-xs mt-10">Semua proses berjalan di browser. Tidak ada data yang dikirim ke mana pun.</footer>
+</div>
+
+<script>
+/* =====================================================
+   1. OPSI PILIHAN (edit di sini untuk menambah pilihan)
+   ===================================================== */
+const OPTIONS = {
+  role:   ['Programmer Senior', 'Guru / Tutor', 'Penulis Konten', 'Analis Data', 'Desainer UI/UX', 'Konsultan Karier'],
+  tone:   ['Santai', 'Profesional', 'Ramah untuk pemula', 'Tegas dan lugas'],
+  format: ['Poin-poin', 'Langkah demi langkah', 'Tabel', 'JSON', 'Esai singkat', 'Kode + penjelasan'],
+  length: ['Singkat (maks. 100 kata)', 'Sedang (sekitar 300 kata)', 'Detail dan lengkap'],
+  rules:  ['Beri contoh konkret', 'Hindari jargon teknis', 'Tanyakan dulu jika kurang jelas', 'Akhiri dengan ringkasan']
+};
+
+// Contoh cepat: klik untuk mengisi semua kolom sekaligus
+const PRESETS = {
+  'Belajar coding': {
+    role: 'Guru / Tutor', roleCustom: '', task: 'Jelaskan konsep closure di JavaScript',
+    context: 'Saya pemula yang baru paham fungsi dan variabel.', tone: 'Ramah untuk pemula',
+    format: 'Langkah demi langkah', length: 'Sedang (sekitar 300 kata)', rules: ['Beri contoh konkret', 'Hindari jargon teknis']
+  },
+  'Review kode': {
+    role: 'Programmer Senior', roleCustom: '', task: 'Review kode JavaScript berikut dan temukan bug serta potensi perbaikan.',
+    context: 'Kode ini adalah aplikasi to-do sederhana tanpa framework.', tone: 'Profesional',
+    format: 'Poin-poin', length: 'Detail dan lengkap', rules: ['Beri contoh konkret', 'Akhiri dengan ringkasan']
+  },
+  'Latihan wawancara': {
+    role: 'Konsultan Karier', roleCustom: '', task: 'Simulasikan wawancara kerja untuk posisi Junior Web Developer, satu pertanyaan per giliran.',
+    context: 'Saya fresh graduate dengan satu proyek portofolio.', tone: 'Tegas dan lugas',
+    format: 'Poin-poin', length: 'Singkat (maks. 100 kata)', rules: ['Tanyakan dulu jika kurang jelas']
+  }
+};
+
+/* =====================================================
+   2. STATE: semua isian disimpan dalam satu objek
+   ===================================================== */
+const EMPTY = { role: '', roleCustom: '', task: '', context: '', tone: '', format: '', length: '', rules: [] };
+let state = structuredClone(EMPTY);
+
+/* =====================================================
+   3. MEMBUAT TOMBOL CHIP
+   single = true  -> hanya boleh pilih satu (klik lagi untuk batal)
+   single = false -> boleh pilih banyak
+   ===================================================== */
+function buildChips(containerId, key, items, single) {
+  const box = document.getElementById(containerId);
+  box.innerHTML = '';
+  items.forEach(label => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip';
+    btn.textContent = label;
+    btn.dataset.value = label;
+    btn.addEventListener('click', () => {
+      if (single) {
+        state[key] = state[key] === label ? '' : label;
+        if (key === 'role' && state.role) state.roleCustom = '';
+      } else {
+        state[key] = state[key].includes(label) ? state[key].filter(v => v !== label) : [...state[key], label];
+      }
+      sync();
+    });
+    box.appendChild(btn);
+  });
+}
+buildChips('roleChips', 'role', OPTIONS.role, true);
+buildChips('toneChips', 'tone', OPTIONS.tone, true);
+buildChips('formatChips', 'format', OPTIONS.format, true);
+buildChips('lengthChips', 'length', OPTIONS.length, true);
+buildChips('ruleChips', 'rules', OPTIONS.rules, false);
+
+// Tombol contoh cepat
+const presetBox = document.getElementById('presets');
+Object.keys(PRESETS).forEach(name => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = name;
+  b.addEventListener('click', () => { state = { ...structuredClone(EMPTY), ...structuredClone(PRESETS[name]) }; sync(); });
+  presetBox.appendChild(b);
+});
+
+/* =====================================================
+   4. MENYUSUN TEKS PROMPT DARI STATE
+   Hanya bagian yang diisi yang akan ditulis.
+   ===================================================== */
+function buildPrompt() {
+  const role = state.roleCustom.trim() || state.role;
+  const parts = [];
+  if (role) parts.push(`Peran:\nBertindaklah sebagai ${role}.`);
+  if (state.task.trim()) parts.push(`Tugas:\n${state.task.trim()}`);
+  if (state.context.trim()) parts.push(`Konteks:\n${state.context.trim()}`);
+  if (state.tone) parts.push(`Nada:\nGunakan gaya bahasa yang ${state.tone.toLowerCase()}.`);
+  if (state.format) parts.push(`Format keluaran:\n${state.format}.`);
+  if (state.length) parts.push(`Panjang jawaban:\n${state.length}.`);
+  if (state.rules.length) parts.push('Aturan tambahan:\n' + state.rules.map(r => '- ' + r).join('\n'));
+  return parts.join('\n\n');
+}
+
+/* =====================================================
+   5. MENGHITUNG KELENGKAPAN (6 elemen penting)
+   ===================================================== */
+function getScore() {
+  const checks = {
+    'peran': !!(state.roleCustom.trim() || state.role),
+    'tugas': !!state.task.trim(),
+    'konteks': !!state.context.trim(),
+    'nada': !!state.tone,
+    'format': !!state.format,
+    'panjang': !!state.length
+  };
+  const done = Object.values(checks).filter(Boolean).length;
+  const missing = Object.keys(checks).filter(k => !checks[k]);
+  return { done, missing };
+}
+
+/* =====================================================
+   6. MENAMPILKAN SEMUANYA (dipanggil setiap ada perubahan)
+   ===================================================== */
+const $ = id => document.getElementById(id);
+
+function sync() {
+  // Samakan kolom teks dengan state (berguna saat contoh cepat/reset dipakai)
+  if ($('task').value !== state.task) $('task').value = state.task;
+  if ($('context').value !== state.context) $('context').value = state.context;
+  if ($('roleCustom').value !== state.roleCustom) $('roleCustom').value = state.roleCustom;
+
+  // Tandai chip yang aktif
+  const active = { roleChips: [state.role], toneChips: [state.tone], formatChips: [state.format], lengthChips: [state.length], ruleChips: state.rules };
+  Object.entries(active).forEach(([id, vals]) => {
+    $(id).querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', vals.includes(c.dataset.value)));
+  });
+
+  // Teks prompt dan statistik
+  const text = buildPrompt();
+  const out = $('output');
+  if (text) { out.textContent = text; out.classList.remove('text-zinc-600'); }
+  else { out.textContent = 'Isi formulir di sebelah kiri. Promptmu akan tersusun di sini.'; out.classList.add('text-zinc-600'); }
+  const words = text ? text.split(/\s+/).length : 0;
+  $('stats').textContent = `${words} kata, ${text.length} karakter`;
+
+  // Indikator kelengkapan dan saran
+  const { done, missing } = getScore();
+  $('scoreLabel').textContent = `${done} dari 6`;
+  $('scoreBar').style.width = (done / 6) * 100 + '%';
+  $('scoreHint').textContent = done === 6 ? 'Prompt sudah lengkap dan siap dipakai.'
+    : 'Belum diisi: ' + missing.join(', ') + '.';
+}
+
+/* =====================================================
+   7. EVENT: KETIK, SALIN, RESET
+   ===================================================== */
+$('task').addEventListener('input', e => { state.task = e.target.value; sync(); });
+$('context').addEventListener('input', e => { state.context = e.target.value; sync(); });
+$('roleCustom').addEventListener('input', e => {
+  state.roleCustom = e.target.value;
+  if (state.roleCustom.trim()) state.role = ''; // peran buatan sendiri menggantikan pilihan chip
+  sync();
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const text = buildPrompt();
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text); }
+  catch (err) { // cadangan jika Clipboard API diblokir
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  $('copyBtn').textContent = 'Tersalin!';
+  setTimeout(() => ($('copyBtn').textContent = 'Salin prompt'), 1800);
+});
+
+$('resetBtn').addEventListener('click', () => { state = structuredClone(EMPTY); sync(); });
+
+// Mulai dengan contoh pertama agar halaman langsung terisi
+state = { ...structuredClone(EMPTY), ...structuredClone(PRESETS['Belajar coding']) };
+sync();
+</script>
+</body>
+</html>
