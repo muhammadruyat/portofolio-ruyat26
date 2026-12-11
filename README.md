@@ -2,8 +2,7 @@
 
 Website portofolio pribadi saya sebagai Web Developer & AI-Assisted Programmer. Isinya profil singkat, daftar keahlian, dan proyek-proyek yang pernah saya bangun, termasuk dua demo yang bisa langsung dicoba di browser.
 
-**Website:** https://porto
-folio-ruyat.nadasaurus.my.id
+**Website:** https://portfolio-ruyat.nadasaurus.my.id
 
 ![Pratinjau portofolio](assets/preview-absensi.png)
 
