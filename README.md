@@ -1,71 +1,60 @@
 # Portofolio Muhammad Ruyat
 
-Website portofolio pribadi saya sebagai Web Developer & AI-Assisted Programmer. Isinya profil singkat, daftar keahlian, dan proyek-proyek yang pernah saya bangun, termasuk dua demo yang bisa langsung dicoba di browser.
+Ini repo website portofolio saya. Isinya profil singkat, keahlian, dan beberapa aplikasi web yang pernah saya bangun. Dua di antaranya bisa dicoba langsung di browser, satu lagi sudah dipakai untuk operasional nyata.
 
-**Website:** https://portfolio-ruyat.nadasaurus.my.id
+Website: https://portfolio-ruyat.nadasaurus.my.id
 
-![Pratinjau portofolio](assets/preview-absensi.png)
+## Tentang saya
+
+Lulusan SMK Bina Cendekia Cirebon jurusan Rekayasa Perangkat Lunak. Saya suka bikin aplikasi web praktis yang membantu pekerjaan harian, seperti absensi karyawan dan pencatat keuangan.
+
+Saya memakai AI untuk mempercepat coding dan debugging. Alur logika, struktur database, dan perapian kodenya tetap saya pahami dan kerjakan sendiri.
+
+Lagi terbuka untuk kerja maupun proyek freelance.
 
 ## Proyek
 
-| Proyek | Status | Teknologi |
-| --- | --- | --- |
-| [Smart Finance & Expense Tracker](./finance.html) | Live | HTML, Tailwind CSS, JavaScript, Chart.js, LocalStorage |
-| [Interactive AI Prompt Builder](./prompt-builder.html) | Live | HTML, Tailwind CSS, JavaScript |
-| [Portal Absensi Staff Multi-Cabang](https://absensi.nadasaurus.my.id) | Live | PHP, MySQL, Tailwind CSS, JavaScript, Camera API |
-
 ### Smart Finance & Expense Tracker
-Pencatat pemasukan dan pengeluaran pribadi. Ada ringkasan saldo, grafik donat pengeluaran per kategori, dan insight otomatis yang membaca rasio pengeluaran terhadap pemasukan. Data disimpan di localStorage, jadi tidak ada yang dikirim ke server.
+Pencatat pemasukan dan pengeluaran. Ada ringkasan saldo, grafik donat per kategori, dan insight sederhana yang membandingkan pengeluaran dengan pemasukan. Data disimpan di localStorage, jadi tidak dikirim ke server mana pun.
+
+Coba: [finance.html](./finance.html) | Stack: HTML, Tailwind CSS, JavaScript, Chart.js
 
 ![Smart Finance Tracker](assets/preview-finance.png)
 
 ### Interactive AI Prompt Builder
-Alat untuk menyusun prompt AI dari bagian-bagian kecil: peran, tugas, konteks, nada, format, dan aturan tambahan. Hasilnya langsung tersusun, lengkap dengan indikator kelengkapan dan tombol salin.
+Alat untuk menyusun prompt AI dari potongan-potongan kecil: peran, tugas, konteks, nada, format, dan aturan tambahan. Prompt langsung tersusun di samping, lengkap dengan indikator kelengkapan dan tombol salin.
+
+Coba: [prompt-builder.html](./prompt-builder.html) | Stack: HTML, Tailwind CSS, JavaScript
 
 ![AI Prompt Builder](assets/preview-prompt.png)
 
 ### Portal Absensi Staff Multi-Cabang
-Aplikasi absensi karyawan berbasis web untuk operasional bisnis nyata: validasi foto selfie dari browser, pencatatan multi-cabang, deteksi keterlambatan otomatis, dan dashboard admin berproteksi PIN untuk memantau kehadiran serta ekspor laporan. Demo: https://absensi.nadasaurus.my.id
+Aplikasi absensi untuk operasional bisnis nyata. Staf mencatat Open/Close dengan selfie dan lokasi GPS, keterlambatan dideteksi per shift, dan admin memantau semua cabang dari satu dashboard.
 
-## Teknologi
+Coba: https://absensi.nadasaurus.my.id | Stack: JavaScript, Supabase, Cloudflare Pages, Camera API, Geolocation API
 
-- **Front-end:** HTML5, CSS3, Tailwind CSS (via CDN), JavaScript
-- **Back-end:** PHP dan MySQL (dipakai di proyek absensi)
-- **Library:** Chart.js
-- **Browser API:** LocalStorage, Camera API, Geolocation API
-- **Alur kerja:** pengembangan dibantu AI (prompt engineering dan rapid prototyping), dengan kode yang tetap saya baca, uji, dan rapikan sendiri
+![Portal Absensi](assets/preview-absensi.png)
 
-## Struktur Folder
+## Keahlian
 
-```
-.
-├── index.html            # halaman utama portofolio
-├── finance.html          # demo Smart Finance Tracker
-├── prompt-builder.html   # demo AI Prompt Builder
-├── .htaccess             # URL tanpa ekstensi .html (server Apache)
-├── assets/
-│   ├── preview-finance.png
-│   ├── preview-prompt.png
-│   └── preview-absensi.png
-└── README.md
-```
+HTML, CSS (Tailwind), JavaScript, PHP, dan MySQL. Alur kerja saya memakai AI untuk prototipe cepat, lalu hasilnya saya uji dan rapikan sendiri.
 
-## Menjalankan di Komputer
+## Menjalankan di komputer
 
-Tidak perlu instalasi atau build. Semua halaman adalah file HTML statis.
+Semua halaman adalah file HTML statis, jadi tidak perlu build.
 
 ```bash
 git clone https://github.com/muhammadruyat/portofolio-ruyat.git
 cd portofolio-ruyat
 ```
 
-Lalu buka `index.html` di browser. Koneksi internet dibutuhkan karena Tailwind CSS, Chart.js, dan font dimuat lewat CDN.
+Buka `index.html` di browser. Butuh koneksi internet karena Tailwind, Chart.js, dan font dimuat dari CDN.
+
+File `.htaccess` dipakai di server Apache supaya URL tampil tanpa `.html`. Kalau dibuka dari komputer, file ini tidak berpengaruh.
 
 ## Kontak
 
-Saya terbuka untuk pekerjaan dan proyek freelance.
-
-- WhatsApp: [wa.me/6285183226472](https://wa.me/6285183226472)
+- WhatsApp: https://wa.me/6285183226472
 - Email: muhammadruyat2223@gmail.com
-- LinkedIn: [Muhammad Ruyat](https://www.linkedin.com/in/muhammad-ru-yat-01a5ba454/)
-- GitHub: [@muhammadruyat](https://github.com/muhammadruyat)
+- LinkedIn: https://www.linkedin.com/in/muhammad-ru-yat-01a5ba454/
+- GitHub: https://github.com/muhammadruyat
