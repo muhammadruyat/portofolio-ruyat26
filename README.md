@@ -12,7 +12,7 @@ Website portofolio pribadi saya sebagai Web Developer & AI-Assisted Programmer. 
 | --- | --- | --- |
 | [Smart Finance & Expense Tracker](./finance.html) | Live | HTML, Tailwind CSS, JavaScript, Chart.js, LocalStorage |
 | [Interactive AI Prompt Builder](./prompt-builder.html) | Live | HTML, Tailwind CSS, JavaScript |
-| Portal Absensi Staff Multi-Cabang | Segera hadir | PHP, MySQL, Tailwind CSS, JavaScript, Camera API |
+| [Portal Absensi Staff Multi-Cabang](https://absensi.nadasaurus.my.id) | Live | PHP, MySQL, Tailwind CSS, JavaScript, Camera API |
 
 ### Smart Finance & Expense Tracker
 Pencatat pemasukan dan pengeluaran pribadi. Ada ringkasan saldo, grafik donat pengeluaran per kategori, dan insight otomatis yang membaca rasio pengeluaran terhadap pemasukan. Data disimpan di localStorage, jadi tidak ada yang dikirim ke server.
@@ -25,7 +25,7 @@ Alat untuk menyusun prompt AI dari bagian-bagian kecil: peran, tugas, konteks, n
 ![AI Prompt Builder](assets/preview-prompt.png)
 
 ### Portal Absensi Staff Multi-Cabang
-Aplikasi absensi karyawan berbasis web untuk operasional bisnis nyata: validasi foto selfie dari browser, pencatatan multi-cabang, deteksi keterlambatan otomatis, dan dashboard admin berproteksi PIN untuk memantau kehadiran serta ekspor laporan. Demo menyusul setelah proses migrasi server selesai.
+Aplikasi absensi karyawan berbasis web untuk operasional bisnis nyata: validasi foto selfie dari browser, pencatatan multi-cabang, deteksi keterlambatan otomatis, dan dashboard admin berproteksi PIN untuk memantau kehadiran serta ekspor laporan. Demo: https://absensi.nadasaurus.my.id
 
 ## Teknologi
 
