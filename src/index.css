@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F8F7F4;
+  --color-sand: #EFECE6;
+  --color-hair: #DDD8CE;
+  --color-ink: #181614;
+  --color-body: #44403C;
+  --color-meta: #5F5952;
+  --color-accent: #1E3A8A;
+  --color-accent-hover: #172E6E;
+  --color-warn: #9A3412;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html { scroll-padding-top: 5rem; }
+body { background: #F8F7F4; color: #44403C; font-family: var(--font-sans); font-size: 16px; line-height: 1.65; }
+h1, h2, h3 { font-family: var(--font-serif); color: #181614; text-wrap: balance; line-height: 1.2; }
+:focus-visible { outline: 2px solid #1E3A8A; outline-offset: 2px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.measure { max-width: 68ch; }
+
+.field { width: 100%; border: 1px solid #DDD8CE; border-radius: 6px; background: #fff; color: #181614; padding: 0.5rem 0.75rem; font-size: 15px; }
+.field::placeholder { color: #5F5952; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; padding: 0.5rem 1rem; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn-primary { background: #1E3A8A; color: #fff; }
+.btn-primary:hover { background: #172E6E; }
+.btn-ghost { background: #fff; color: #181614; border: 1px solid #DDD8CE; }
+.btn-ghost:hover { background: #EFECE6; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.chip { border: 1px solid #DDD8CE; background: #fff; color: #181614; border-radius: 6px; padding: 0.3rem 0.75rem; font-size: 14px; cursor: pointer; }
+.chip:hover { background: #EFECE6; }
+.chip[aria-pressed="true"] { background: #1E3A8A; border-color: #1E3A8A; color: #fff; }
+.link { color: #1E3A8A; text-decoration: underline; text-underline-offset: 4px; }
+.link:hover { color: #172E6E; }
+.panel { background: #fff; border: 1px solid #DDD8CE; border-radius: 8px; padding: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
