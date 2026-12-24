@@ -100,9 +100,8 @@ table.data td .sub{display:block;color:var(--muted);font-weight:500;font-size:.8
 .profile{position:relative;z-index:2;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:1.5rem;
   box-shadow:0 24px 50px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform .25s ease;will-change:transform}
 .profile-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
-.monogram{width:72px;height:72px;flex:none;border-radius:16px;background:#0d1512;border:1.5px solid var(--acc);
-  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600;color:var(--acc);
-  box-shadow:6px 6px 0 rgba(16,185,129,.18)}
+.profile-photo{width:96px;height:124px;flex:none;border-radius:16px;object-fit:cover;object-position:top center;
+  border:1.5px solid var(--acc);background:#0d1512;box-shadow:6px 6px 0 rgba(16,185,129,.18)}
 .profile-top h3{font-size:1.25rem;letter-spacing:-.01em}
 .profile-top p{color:var(--muted);font-size:.88rem}
 .proof{border:1px solid var(--line);border-radius:12px;padding:1rem;margin-top:1rem;background:var(--panel2)}
@@ -186,7 +185,7 @@ table.data td .sub{display:block;color:var(--muted);font-weight:500;font-size:.8
     <div class="stack">
       <div class="profile" id="profileCard">
         <div class="profile-top">
-          <div class="monogram">MR</div>
+          <img class="profile-photo" src="assets/foto-ruyat.webp" alt="Foto formal Muhammad Ruyat" width="96" height="124" fetchpriority="high">
           <div>
             <h3>Muhammad Ruyat</h3>
             <p>Web developer · Yogyakarta</p>
