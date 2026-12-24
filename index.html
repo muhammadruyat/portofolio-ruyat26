@@ -1,389 +1,925 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Ruyat | Web Developer &amp; AI-Assisted Programmer</title>
-
-<!-- SEO dasar -->
-<meta name="description" content="Portofolio Muhammad Ruyat, web developer lulusan SMK RPL. Membangun aplikasi web dengan HTML, CSS, JavaScript, PHP, dan MySQL. Tersedia untuk pekerjaan dan proyek freelance.">
+<title>Muhammad Ruyat — Web Developer untuk UMKM | Website &amp; Otomasi Usaha</title>
+<meta name="description" content="Muhammad Ruyat, web developer berbasis Yogyakarta. Membangun website, katalog order WhatsApp, kasir, absensi, booking, dan otomasi untuk UMKM. Tersedia menerima proyek — konsultasi via WhatsApp.">
 <meta name="author" content="Muhammad Ruyat">
-<link rel="canonical" href="https://portfolio-ruyat.nadasaurus.my.id">
-
-<!-- Open Graph (pratinjau di WhatsApp, LinkedIn, Facebook) -->
+<link rel="canonical" href="https://portfolio-ruyat.nadasaurus.my.id/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Portofolio Muhammad Ruyat">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Muhammad Ruyat | Web Developer &amp; AI-Assisted Programmer">
-<meta property="og:description" content="Aplikasi web untuk kebutuhan bisnis: absensi karyawan, pencatat keuangan, dan tools lainnya. Tersedia untuk pekerjaan dan proyek freelance.">
-<meta property="og:url" content="https://portfolio-ruyat.nadasaurus.my.id">
-<meta property="og:image" content="https://portfolio-ruyat.nadasaurus.my.id/assets/preview-absensi.png">
-<meta property="og:image:alt" content="Pratinjau Portal Absensi Staff Multi-Cabang">
-
-<!-- Twitter / X card -->
+<meta property="og:site_name" content="Muhammad Ruyat">
+<meta property="og:title" content="Muhammad Ruyat — Web Developer untuk UMKM">
+<meta property="og:description" content="Website dan otomasi praktis untuk usaha kecil: katalog order WhatsApp, kasir, absensi, booking, stok, dan pembayaran online. Berbasis Yogyakarta, melayani online.">
+<meta property="og:url" content="https://portfolio-ruyat.nadasaurus.my.id/">
+<meta property="og:image" content="https://portfolio-ruyat.nadasaurus.my.id/assets/og-portfolio-ruyat.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Ruyat — Web Developer untuk UMKM">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Muhammad Ruyat | Web Developer &amp; AI-Assisted Programmer">
-<meta name="twitter:description" content="Aplikasi web untuk kebutuhan bisnis: absensi karyawan, pencatat keuangan, dan tools lainnya.">
-<meta name="twitter:image" content="https://portfolio-ruyat.nadasaurus.my.id/assets/preview-absensi.png">
-
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="twitter:title" content="Muhammad Ruyat — Web Developer untuk UMKM">
+<meta name="twitter:description" content="Website dan otomasi praktis untuk UMKM: katalog order WhatsApp, kasir, absensi, booking, dan pembayaran online.">
+<meta name="twitter:image" content="https://portfolio-ruyat.nadasaurus.my.id/assets/og-portfolio-ruyat.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' font-weight='bold' fill='%2310b981' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: 'Space Grotesk', system-ui, sans-serif; background: #09090b; }
-  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-
-  /* Animasi muncul perlahan saat di-scroll */
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
-
-  /* Kursor berkedip untuk efek mengetik */
-  .caret { display: inline-block; width: 2px; height: 1.1em; background: #67e8f9; margin-left: 3px; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .card { background: #111114; border: 1px solid #27272a; border-radius: .75rem; transition: border-color .2s; }
-  .card:hover { border-color: #3f3f46; }
-
-  /* Wadah gambar preview: zoom halus saat kartu disentuh kursor */
-  .shot img { transition: transform .5s ease; }
-  .group:hover .shot img { transform: scale(1.04); }
-
-  a:focus-visible, button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; border-radius: .5rem; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .caret { animation: none; }
-    .shot img { transition: none; }
-    .group:hover .shot img { transform: none; }
-    html { scroll-behavior: auto; }
-  }
+:root{
+  --bg:#0a0a0a; --panel:#111111; --panel2:#161616; --ink:#f5f5f4; --muted:#a8a29e; --dim:#78716c;
+  --line:#262626; --line2:#333333; --acc:#10b981; --acc-ink:#022c22; --acc-dim:rgba(16,185,129,.12);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--acc);color:var(--acc-ink)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:clamp(1.65rem,4.5vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:.5rem 0 .6rem;font-weight:800}
+.lead{color:var(--muted);max-width:660px}
+section{padding:76px 0 8px;scroll-margin-top:78px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:var(--acc-ink);font-weight:700;
+  padding:.8rem 1.35rem;border-radius:10px;border:1px solid var(--acc);font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{background:#34d399;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent}
+.btn.small{padding:.55rem 1rem;font-size:.86rem}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line2);border-radius:999px;padding:.22rem .65rem;color:var(--muted)}
+.tag.live{color:var(--acc);border-color:rgba(16,185,129,.45);background:var(--acc-dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.2rem;height:62px}
+.logo{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:-.01em;margin-right:auto}
+.logo .mark{width:34px;height:34px;border:1.5px solid var(--acc);border-radius:8px;display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--acc);background:#0d1512}
+.logo small{display:block;font-weight:500;color:var(--dim);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.nav nav{display:flex;gap:1.25rem;font-size:.9rem;color:var(--muted);font-weight:600}
+.nav nav a:hover{color:var(--acc)}
+.nav .btn{padding:.5rem 1rem;font-size:.86rem}
+@media(max-width:820px){.nav nav{display:none}}
+.hero{padding-top:56px;padding-bottom:20px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:2.6rem;align-items:start}
+@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(16,185,129,.45);background:var(--acc-dim);
+  color:#6ee7b7;border-radius:999px;padding:.35rem .85rem;font-size:.82rem;font-weight:700}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+h1{font-size:clamp(2.5rem,7.5vw,4.3rem);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:1rem 0 .4rem}
+.role{font-size:clamp(1.1rem,3vw,1.45rem);font-weight:700;color:var(--acc)}
+.hero p.intro{color:var(--muted);margin:1rem 0 1.5rem;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
+.data-title{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:.6rem}
+table.data{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);font-size:.92rem}
+table.data th,table.data td{padding:.72rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.data tr:last-child th,table.data tr:last-child td{border-bottom:none}
+table.data th{width:34%;color:var(--dim);font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding-top:.85rem}
+table.data td{font-weight:600;overflow-wrap:anywhere;word-break:break-word}
+table.data td a{color:var(--acc)}
+table.data td a:hover{text-decoration:underline}
+table.data td .sub{display:block;color:var(--muted);font-weight:500;font-size:.85rem}
+.stack{position:relative;perspective:1100px;padding:14px 14px 0 0;margin:0 20px 20px 0}
+.stack::before,.stack::after{content:"";position:absolute;inset:14px 0 0 14px;border:1px solid var(--line);border-radius:18px;background:#0e0e0e}
+.stack::before{transform:translate(10px,10px)}
+.stack::after{transform:translate(20px,20px);opacity:.55}
+.profile{position:relative;z-index:2;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:1.5rem;
+  box-shadow:0 24px 50px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform .25s ease;will-change:transform}
+.profile-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.monogram{width:72px;height:72px;flex:none;border-radius:16px;background:#0d1512;border:1.5px solid var(--acc);
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600;color:var(--acc);
+  box-shadow:6px 6px 0 rgba(16,185,129,.18)}
+.profile-top h3{font-size:1.25rem;letter-spacing:-.01em}
+.profile-top p{color:var(--muted);font-size:.88rem}
+.proof{border:1px solid var(--line);border-radius:12px;padding:1rem;margin-top:1rem;background:var(--panel2)}
+.proof .head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.proof h4{font-size:.95rem}
+.proof p{color:var(--muted);font-size:.86rem}
+.proof a.link{color:var(--acc);font-weight:700;font-size:.86rem}
+.proof a.link:hover{text-decoration:underline}
+.chat{border:1px solid var(--line);border-radius:12px;background:#0c0c0c;margin-top:1rem;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.chat-body{padding:.9rem;display:flex;flex-direction:column;gap:.55rem;min-height:118px;max-height:230px;overflow-y:auto}
+.bubble{max-width:86%;padding:.55rem .8rem;border-radius:12px;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+.bubble.me{align-self:flex-end;background:#064e3b;color:#ecfdf5;border-bottom-right-radius:4px}
+.bubble.bot{align-self:flex-start;background:#1c1c1c;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble.bot b{color:var(--acc)}
+.chat-form{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:#141414;border:1px solid var(--line2);border-radius:9px;color:var(--ink);
+  padding:.6rem .8rem;font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+.chat-form button{background:var(--acc);color:var(--acc-ink);border:none;border-radius:9px;padding:.6rem 1rem;font-weight:700}
+.try-row{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 .7rem .7rem}
+.try{font-family:"IBM Plex Mono",monospace;font-size:.76rem;background:transparent;border:1px solid var(--line2);color:var(--muted);
+  border-radius:999px;padding:.3rem .7rem}
+.try:hover{border-color:var(--acc);color:var(--acc)}
+.note{color:var(--dim);font-size:.8rem;margin-top:.6rem}
+.hero-grid>*,.grid2>*,.grid3>*,.steps>*,.consult>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:2rem}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:2rem}
+@media(max-width:920px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.svc h3,.proj h3{font-size:1.08rem;margin:.7rem 0 .4rem;letter-spacing:-.01em}
+.svc p,.proj p{color:var(--muted);font-size:.92rem}
+.svc .num{font-family:"IBM Plex Mono",monospace;color:var(--acc);font-size:.8rem}
+.proj{display:flex;flex-direction:column}
+.proj .thumb{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:1rem;background:#000}
+.proj .thumb img{width:100%;height:auto}
+.proj .meta{display:flex;gap:.45rem;flex-wrap:wrap}
+.proj .spacer{flex:1}
+.proj .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.feat{list-style:none;margin-top:.8rem;display:flex;flex-direction:column;gap:.35rem;font-size:.88rem;color:var(--muted)}
+.feat li{padding-left:1.15rem;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;background:var(--acc);border-radius:2px}
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body class="text-zinc-300 antialiased">
-
-<!-- ===== NAVBAR ===== -->
-<header class="fixed top-0 inset-x-0 z-30 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800">
-  <nav class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
-    <a href="#top" class="mono text-sm text-white font-medium">&lt;<span data-bind="initials">dev</span>/&gt;</a>
-    <ul class="flex items-center gap-4 sm:gap-7 text-sm">
-      <li><a href="#tentang" class="hover:text-white transition-colors">Tentang</a></li>
-      <li><a href="#keahlian" class="hover:text-white transition-colors">Keahlian</a></li>
-      <li><a href="#proyek" class="hover:text-white transition-colors">Proyek</a></li>
-      <li><a href="#kontak" class="hover:text-white transition-colors">Kontak</a></li>
-    </ul>
-  </nav>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#atas"><span class="mark">MR</span><span>Muhammad Ruyat<small>Web Developer · UMKM</small></span></a>
+    <nav>
+      <a href="#layanan">Layanan</a><a href="#proyek">Proyek</a><a href="#konsep">Konsep</a>
+      <a href="#tentang">Tentang</a><a href="#konsultasi">Konsultasi</a>
+    </nav>
+    <a class="btn" href="#konsultasi">Konsultasi</a>
+  </div>
 </header>
-
-<main id="top" class="relative z-10">
-
-  <!-- ===== HERO ===== -->
-  <section class="min-h-screen flex items-center px-5 pt-14">
-    <div class="max-w-5xl mx-auto w-full">
-      <!-- Badge status -->
-      <div class="inline-flex items-center gap-2 mono text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-emerald-500/40 text-emerald-300 mb-6 reveal">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-        Available for Work &amp; Freelance Projects
+<main id="atas">
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="status"><i></i>Tersedia menerima proyek</span>
+      <h1>Muhammad Ruyat</h1>
+      <p class="role">Web developer untuk UMKM</p>
+      <p class="intro">Saya membangun website dan sistem sederhana yang membuat usaha kecil bekerja lebih rapi:
+      katalog yang bisa diorder lewat WhatsApp, kasir dengan laporan harian, absensi karyawan, booking antrian,
+      sampai pembayaran online. Bukan sekadar tampilan — alat kerja yang dipakai tiap hari.</p>
+      <div class="cta-row">
+        <a class="btn" href="#konsultasi">Konsultasi via WhatsApp</a>
+        <a class="btn ghost" href="#proyek">Lihat proyek</a>
       </div>
-      <p class="mono text-sm text-cyan-300 mb-4 reveal">Halo, saya</p>
-      <h1 class="text-5xl sm:text-7xl font-bold text-white tracking-tight leading-[1.05] reveal" data-bind="name">Muhammad Ruyat</h1>
-      <p class="mono text-lg sm:text-2xl mt-5 text-cyan-300 w-fit reveal" aria-live="off">
-        <span id="typed"></span><span class="caret" aria-hidden="true"></span>
-      </p>
-      <p class="max-w-xl text-base sm:text-lg text-zinc-400 mt-6 leading-relaxed reveal">
-        Web Developer &amp; AI-Assisted Programmer yang fokus membangun aplikasi web fungsional untuk kebutuhan bisnis maupun eksplorasi kreatif. Menguasai HTML, CSS, JavaScript, PHP, dan MySQL dengan alur kerja Rapid Prototyping berbasis AI.
-      </p>
-      <div class="flex flex-wrap gap-3 mt-9 reveal">
-        <a href="#proyek" class="bg-cyan-300 text-zinc-950 font-semibold rounded-lg px-6 py-3 hover:bg-cyan-200 transition-colors">Lihat Proyek Saya</a>
-        <a href="#kontak" class="border border-zinc-700 text-white rounded-lg px-6 py-3 hover:bg-zinc-900 transition-colors">Hubungi Saya</a>
+      <p class="data-title">Data diri</p>
+      <table class="data">
+        <tr><th>Pendidikan</th><td>SMK Bina Cendekia Cirebon<span class="sub">Jurusan Rekayasa Perangkat Lunak (RPL)</span></td></tr>
+        <tr><th>Fokus</th><td>Website &amp; otomasi UMKM</td></tr>
+        <tr><th>Basis</th><td>Yogyakarta<span class="sub">Melayani UMKM Yogyakarta &amp; online di seluruh Indonesia</span></td></tr>
+        <tr><th>Email</th><td><a href="mailto:muhammadruyat2223@gmail.com">muhammadruyat2223@gmail.com</a></td></tr>
+        <tr><th>WhatsApp</th><td><a href="https://wa.me/6285183226472" target="_blank" rel="noopener">+62 851-8322-6472</a></td></tr>
+        <tr><th>GitHub</th><td><a href="https://github.com/muhammadruyat" target="_blank" rel="noopener">github.com/muhammadruyat</a></td></tr>
+        <tr><th>LinkedIn</th><td><a href="https://www.linkedin.com/in/muhammad-ru-yat-01a5ba454" target="_blank" rel="noopener">muhammad-ru-yat-01a5ba454</a></td></tr>
+      </table>
+    </div>
+    <div class="stack">
+      <div class="profile" id="profileCard">
+        <div class="profile-top">
+          <div class="monogram">MR</div>
+          <div>
+            <h3>Muhammad Ruyat</h3>
+            <p>Web developer · Yogyakarta</p>
+            <span class="tag live" style="margin-top:.35rem">Open for project</span>
+          </div>
+        </div>
+        <div class="proof">
+          <div class="head"><h4>Portal Absensi</h4><span class="tag live">Live</span></div>
+          <p>Sistem absensi karyawan yang benar-benar berjalan dan bisa dibuka sekarang.</p>
+          <a class="link" href="https://absensi.nadasaurus.my.id" target="_blank" rel="noopener">absensi.nadasaurus.my.id →</a>
+        </div>
+        <div class="chat" aria-label="Simulasi mini bot WhatsApp pencatat keuangan">
+          <div class="chat-head"><span>Simulasi bot WA · pencatat keuangan</span><span class="tag">Demo data contoh</span></div>
+          <div class="chat-body" id="miniChat">
+            <div class="bubble bot">Halo! Ketik pengeluaran seperti <b>makan 25 bri</b>, nanti saya catat otomatis.</div>
+          </div>
+          <div class="try-row">
+            <button class="try" type="button" data-try="makan 25 bri">makan 25 bri</button>
+            <button class="try" type="button" data-try="bensin 50rb dana">bensin 50rb dana</button>
+            <button class="try" type="button" data-try="gaji 3,5jt seabank">gaji 3,5jt seabank</button>
+          </div>
+          <form class="chat-form" id="miniChatForm">
+            <input id="miniChatInput" type="text" placeholder="makan 25 bri" autocomplete="off" aria-label="Ketik catatan, contoh makan 25 bri">
+            <button type="submit">Kirim</button>
+          </form>
+        </div>
+        <p class="note">Simulasi di halaman ini — tidak terhubung ke nomor WhatsApp mana pun, tidak ada data yang dikirim.</p>
       </div>
     </div>
-  </section>
+  </div>
+</div>
+<style>
+/* konsep interaktif + konsultasi */
+.concept{display:flex;flex-direction:column}
+.concept .meta{display:flex;gap:.45rem;flex-wrap:wrap}
+.concept h3{font-size:1.12rem;margin:.7rem 0 .5rem;letter-spacing:-.01em}
+.kv{font-size:.9rem;color:var(--muted);margin-top:.45rem}
+.kv b{color:var(--ink);font-weight:700}
+.demo{border:1px solid var(--line);border-radius:12px;background:#0c0c0c;padding:1rem;margin-top:1rem}
+.demo-title{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.8rem}
+.row{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid #1d1d1d;font-size:.9rem}
+.row:last-of-type{border-bottom:none}
+.row .grow{flex:1;min-width:0}
+.row .sub{display:block;color:var(--dim);font-size:.78rem}
+.qty{display:flex;align-items:center;gap:.45rem}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);background:#161616;color:var(--ink);font-weight:700;line-height:1}
+.qty button:hover{border-color:var(--acc);color:var(--acc)}
+.qty output{min-width:1.4rem;text-align:center;font-family:"IBM Plex Mono",monospace}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line2);font-weight:800}
+.total-row .amt{font-family:"IBM Plex Mono",monospace;color:var(--acc)}
+.demo .btn{margin-top:.85rem;width:100%;justify-content:center}
+.msg-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#101a15;border:1px solid rgba(16,185,129,.35);border-radius:10px;
+  padding:.8rem;font-size:.85rem;margin-top:.8rem;display:none}
+.msg-preview.show{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1px solid var(--line2);background:#141414;color:var(--muted);border-radius:999px;padding:.45rem .85rem;font-size:.85rem;font-weight:600}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.pos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.pos-btn{border:1px solid var(--line2);background:#141414;color:var(--ink);border-radius:10px;padding:.6rem .4rem;font-size:.8rem;font-weight:600;line-height:1.35}
+.pos-btn span{display:block;color:var(--acc);font-family:"IBM Plex Mono",monospace;font-size:.74rem;margin-top:.15rem}
+.pos-btn:hover{border-color:var(--acc)}
+.field{margin-top:.8rem}
+.field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.35rem;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%;background:#141414;border:1px solid var(--line2);border-radius:9px;color:var(--ink);
+  padding:.65rem .8rem;font-family:inherit;font-size:.92rem}
+.field textarea{min-height:84px;resize:vertical}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+.stat{border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;background:#101010}
+.stat small{display:block;color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-family:"IBM Plex Mono",monospace}
+.stat b{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;color:var(--acc)}
+.result{margin-top:.8rem;border:1px solid rgba(16,185,129,.4);background:var(--acc-dim);border-radius:10px;padding:.8rem;font-size:.9rem;display:none}
+.result.show{display:block}
+.result b{color:var(--acc)}
+.badge{font-family:"IBM Plex Mono",monospace;font-size:.7rem;border-radius:999px;padding:.18rem .6rem;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.badge.ok{color:var(--acc);border-color:rgba(16,185,129,.5)}
+.badge.warn{color:#fbbf24;border-color:rgba(251,191,36,.45)}
+.toggle-btn{border:1px solid var(--line2);background:#161616;color:var(--ink);border-radius:8px;padding:.35rem .7rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.toggle-btn:hover{border-color:var(--acc);color:var(--acc)}
+.mock{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#0f1512}
+.mock-bar{display:flex;gap:.35rem;align-items:center;padding:.5rem .7rem;border-bottom:1px solid var(--line);background:#121212}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#333}
+.mock-bar .url{margin-left:.4rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-body{padding:1.1rem}
+.mock-body .biz{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.mock-body .tagline{color:var(--muted);font-size:.86rem;margin:.25rem 0 .8rem}
+.mock-tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}
+.mock-pane{font-size:.86rem;color:var(--muted);min-height:64px}
+.mock-pane li{margin-left:1.1rem}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+@media(max-width:420px){.pay-methods{grid-template-columns:repeat(2,1fr)}}
+.recon{margin-top:.8rem;font-size:.82rem}
+.recon .row{padding:.45rem 0}
+.spinner{width:16px;height:16px;border:2px solid rgba(16,185,129,.3);border-top-color:var(--acc);border-radius:50%;
+  display:inline-block;vertical-align:-3px;margin-right:.45rem;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.skills .tag{font-size:.78rem;padding:.4rem .8rem;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:2rem}
+@media(max-width:920px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--acc);font-size:1.6rem;font-weight:600}
+.step h3{margin:.4rem 0 .35rem;font-size:1.02rem}
+.step p{color:var(--muted);font-size:.9rem}
+.consult{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.4rem;margin-top:2rem;align-items:start}
+@media(max-width:920px){.consult{grid-template-columns:minmax(0,1fr)}}
+.need-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.5rem}
+@media(max-width:560px){.need-grid{grid-template-columns:repeat(2,1fr)}}
+.need{border:1px solid var(--line2);background:#141414;color:var(--ink);border-radius:11px;padding:.75rem .6rem;
+  font-size:.85rem;font-weight:700;text-align:left;line-height:1.35}
+.need small{display:block;color:var(--dim);font-weight:500;font-size:.74rem;margin-top:.2rem}
+.need:hover{border-color:var(--acc)}
+.need.on{border-color:var(--acc);background:var(--acc-dim);color:#a7f3d0}
+.need.on small{color:#6ee7b7}
+.wa-preview{background:#0b1410;border:1px solid rgba(16,185,129,.35);border-radius:14px;padding:1.1rem}
+.wa-preview .head{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.7rem}
+.wa-bubble{background:#123528;border-radius:12px;border-top-left-radius:4px;padding:.9rem 1rem;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.consult-steps{list-style:none;margin-top:1.2rem;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem;color:var(--muted)}
+.consult-steps li{display:flex;gap:.8rem}
+.consult-steps .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:84px;padding:2.2rem 0 2.6rem;color:var(--dim);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a{color:var(--muted)} footer a:hover{color:var(--acc)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .reveal{opacity:1;transform:none}
+  .status i{animation:none}
+}
+</style>
 
-  <!-- ===== TENTANG SAYA ===== -->
-  <section id="tentang" class="px-5 py-24 scroll-mt-14 border-t border-zinc-800">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-14">
-      <div class="md:col-span-2 reveal">
-        <h2 class="text-3xl sm:text-4xl font-bold text-white">Tentang Saya</h2>
-        <p class="text-zinc-400 mt-4 leading-relaxed">
-          Saya lulusan SMK yang suka membuat aplikasi web yang benar-benar dipakai orang, bukan sekadar latihan.
-        </p>
+<!-- ============ LAYANAN ============ -->
+<section id="layanan"><div class="wrap">
+  <p class="eyebrow">Layanan UMKM</p>
+  <h2>Yang bisa saya bangun untuk usaha Anda</h2>
+  <p class="lead">Fokusnya satu: mengurangi kerja manual yang berulang. Pilih yang paling terasa masalahnya hari ini — sisanya bisa menyusul.</p>
+  <div class="grid3">
+    <article class="card svc reveal"><span class="num">01</span><h3>Website &amp; landing page usaha</h3>
+      <p>Halaman resmi usaha yang cepat dibuka dari HP, berisi profil, layanan, dan tombol order — jadi calon pelanggan tidak lagi bertanya hal yang sama berulang kali.</p></article>
+    <article class="card svc reveal"><span class="num">02</span><h3>Katalog &amp; order via WhatsApp</h3>
+      <p>Pelanggan memilih produk dan jumlah, lalu pesanan tersusun rapi jadi satu pesan WhatsApp. Tidak ada lagi order tercecer di chat.</p></article>
+    <article class="card svc reveal"><span class="num">03</span><h3>Kasir / POS &amp; laporan harian</h3>
+      <p>Ketuk produk, hitung kembalian, dan omzet hari ini tercatat sendiri. Tutup toko tanpa rekap manual di buku.</p></article>
+    <article class="card svc reveal"><span class="num">04</span><h3>Absensi &amp; operasional karyawan</h3>
+      <p>Portal absensi seperti yang sudah live, plus pencatatan operasional sederhana agar kehadiran dan jadwal tidak lagi direkap dari grup chat.</p></article>
+    <article class="card svc reveal"><span class="num">05</span><h3>Booking, antrian, stok &amp; piutang</h3>
+      <p>Pelanggan pilih jam dan dapat nomor antrian; stok berkurang saat terjual; piutang terpantau siapa yang belum lunas.</p></article>
+    <article class="card svc reveal"><span class="num">06</span><h3>Otomasi WhatsApp &amp; pembayaran online</h3>
+      <p>Catat transaksi cukup dengan chat singkat, terima QRIS/e-wallet/VA lewat penyedia pembayaran resmi, dan rekonsiliasi tercatat otomatis.</p></article>
+  </div>
+</div></section>
+
+<!-- ============ PROYEK UNGGULAN ============ -->
+<section id="proyek"><div class="wrap">
+  <p class="eyebrow">Proyek unggulan</p>
+  <h2>Bukti kerja, bukan sekadar janji</h2>
+  <p class="lead">Satu sistem yang live dan dipakai, dua demo publik dengan data contoh yang bisa Anda coba sendiri sekarang.</p>
+  <div class="grid3">
+    <article class="card proj reveal">
+      <div class="meta"><span class="tag live">Live</span><span class="tag">Real case</span></div>
+      <h3>Portal Absensi</h3>
+      <div class="thumb" style="margin-top:.8rem"><img src="assets/preview-absensi.png" alt="Tampilan Portal Absensi" loading="lazy"></div>
+      <p>Sistem absensi karyawan berbasis web yang benar-benar berjalan. Bukti bahwa yang saya bangun bukan hanya mockup.</p>
+      <ul class="feat"><li>Absensi masuk/pulang dari HP</li><li>Rekap kehadiran untuk pemilik</li><li>Ringan, tanpa install aplikasi</li></ul>
+      <div class="spacer"></div>
+      <div class="actions"><a class="btn small" href="https://absensi.nadasaurus.my.id" target="_blank" rel="noopener">Buka yang live</a>
+      <button class="btn small ghost" type="button" data-consult="absensi">Konsultasi absensi</button></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="meta"><span class="tag">Demo publik</span><span class="tag">Data contoh</span></div>
+      <h3>Nadasaurus Sense — Demo Publik</h3>
+      <p style="margin-top:.8rem">Pencatat keuangan otomatis: transaksi tercatat sendiri, saldo per akun terpantau, laporan bulanan tersusun rapi. Versi demo ini memakai data contoh dan tanpa login.</p>
+      <ul class="feat"><li>Saldo banyak bank &amp; e-wallet dalam satu layar</li><li>Kategori pengeluaran otomatis</li><li>Ringkasan harian &amp; bulanan</li></ul>
+      <div class="spacer"></div>
+      <div class="actions"><a class="btn small" href="demo-sense/">Coba demo</a>
+      <button class="btn small ghost" type="button" data-consult="otomasi">Konsultasi otomasi</button></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="meta"><span class="tag">Simulasi</span><span class="tag">Data contoh</span></div>
+      <h3>Bot WhatsApp — Simulasi</h3>
+      <p style="margin-top:.8rem">Catat keuangan cukup dengan chat singkat seperti <span class="mono">makan 25 bri</span>. Simulasi interaktifnya bisa diketik langsung, tanpa terhubung ke nomor mana pun.</p>
+      <ul class="feat"><li>Perintah bahasa sehari-hari, tanpa format ribet</li><li>Baca struk belanja jadi catatan</li><li>Rekap saldo &amp; pengeluaran via chat</li></ul>
+      <div class="spacer"></div>
+      <div class="actions"><a class="btn small" href="demo-bot-wa/">Coba simulasi</a>
+      <button class="btn small ghost" type="button" data-consult="otomasi">Konsultasi bot WA</button></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ KONSEP UMKM ============ -->
+<section id="konsep"><div class="wrap">
+  <p class="eyebrow">Konsep UMKM</p>
+  <h2>Enam konsep yang siap dibangun untuk usaha Anda</h2>
+  <p class="lead">Semua di bawah ini berlabel jelas sebagai konsep — belum diklaim sebagai klien. Silakan dicoba langsung: tombol-tombolnya berfungsi, datanya contoh.</p>
+  <div class="grid2">
+
+  <!-- 1 KATALOG -->
+  <article class="card concept reveal">
+    <div class="meta"><span class="tag live">Konsep · Siap Dibangun</span><span class="tag">01 / Katalog</span></div>
+    <h3>Katalog + keranjang order WhatsApp</h3>
+    <p class="kv"><b>Masalah:</b> pelanggan bertanya harga satu-satu, order tercecer, admin salah catat.</p>
+    <p class="kv"><b>Manfaat:</b> pelanggan menyusun sendiri pesanannya; Anda menerima satu pesan rapi berisi item, jumlah, dan total.</p>
+    <ul class="feat"><li>Katalog produk + harga selalu mutakhir</li><li>Keranjang dengan total otomatis</li><li>Satu ketuk jadi pesan WhatsApp</li></ul>
+    <div class="demo" id="demoKatalog">
+      <div class="demo-title"><span>Coba langsung · Warung contoh</span><span>Data contoh</span></div>
+      <div id="katalogList"></div>
+      <div class="total-row"><span>Total</span><span class="amt" id="katalogTotal">Rp0</span></div>
+      <button class="btn small" type="button" id="katalogCompose">Susun pesan WhatsApp</button>
+      <div class="msg-preview" id="katalogMsg" aria-live="polite"></div>
+    </div>
+    <div class="spacer" style="flex:1"></div>
+    <div class="actions" style="margin-top:1.1rem"><button class="btn small ghost" type="button" data-consult="katalog">Konsultasi konsep ini</button></div>
+  </article>
+
+  <!-- 2 KASIR -->
+  <article class="card concept reveal">
+    <div class="meta"><span class="tag live">Konsep · Siap Dibangun</span><span class="tag">02 / Kasir</span></div>
+    <h3>Kasir / POS + laporan harian</h3>
+    <p class="kv"><b>Masalah:</b> hitung manual lambat, kembalian sering keliru, omzet harian tidak jelas.</p>
+    <p class="kv"><b>Manfaat:</b> transaksi tercatat saat itu juga; tutup toko tinggal lihat laporan.</p>
+    <ul class="feat"><li>Ketuk produk, total &amp; kembalian otomatis</li><li>Jumlah transaksi &amp; omzet hari ini</li><li>Bisa jalan dari HP/tablet kasir</li></ul>
+    <div class="demo" id="demoKasir">
+      <div class="demo-title"><span>Coba langsung · Ketuk produk</span><span>Data contoh</span></div>
+      <div class="pos-grid" id="posGrid"></div>
+      <div id="posCart" style="margin-top:.6rem"></div>
+      <div class="total-row"><span>Total bayar</span><span class="amt" id="posTotal">Rp0</span></div>
+      <div class="field"><label for="posCash">Uang diterima (Rp)</label>
+        <input id="posCash" type="number" inputmode="numeric" min="0" placeholder="mis. 50000"></div>
+      <div class="chips" style="margin-top:.6rem">
+        <button class="chip" type="button" data-cash="20000">20rb</button>
+        <button class="chip" type="button" data-cash="50000">50rb</button>
+        <button class="chip" type="button" data-cash="100000">100rb</button>
+        <button class="chip" type="button" id="posExact">Uang pas</button>
       </div>
+      <button class="btn small" type="button" id="posPay">Bayar</button>
+      <div class="result" id="posResult" aria-live="polite"></div>
+      <div class="stat-row">
+        <div class="stat"><small>Transaksi hari ini</small><b id="posCount">0</b></div>
+        <div class="stat"><small>Omzet hari ini</small><b id="posOmzet">Rp0</b></div>
+      </div>
+    </div>
+    <div class="spacer" style="flex:1"></div>
+    <div class="actions" style="margin-top:1.1rem"><button class="btn small ghost" type="button" data-consult="kasir">Konsultasi konsep ini</button></div>
+  </article>
 
-      <div class="md:col-span-3 space-y-4">
-        <div class="card p-5 sm:p-6 reveal">
-          <h3 class="mono text-xs text-zinc-500 uppercase tracking-wider">Pendidikan</h3>
-          <p class="text-white font-medium mt-2">SMK Bina Cendekia Cirebon</p>
-          <p class="text-sm text-zinc-400 mt-1">Jurusan Rekayasa Perangkat Lunak (RPL).</p>
-        </div>
-        <div class="card p-5 sm:p-6 reveal">
-          <h3 class="mono text-xs text-zinc-500 uppercase tracking-wider">Yang biasa saya bangun</h3>
-          <p class="text-sm text-zinc-300 mt-2 leading-relaxed">
-            Aplikasi web praktis untuk membantu operasional harian, seperti sistem absensi karyawan dan pencatat keuangan.
-          </p>
-        </div>
-        <div class="card p-5 sm:p-6 reveal">
-          <h3 class="mono text-xs text-zinc-500 uppercase tracking-wider">Soal AI</h3>
-          <p class="text-sm text-zinc-300 mt-2 leading-relaxed">
-            Saya pakai AI untuk mempercepat coding dan debugging. Tapi alur logika, struktur database, dan perapian kodenya tetap saya pahami dan kerjakan sendiri.
-          </p>
+  <!-- 3 BOOKING -->
+  <article class="card concept reveal">
+    <div class="meta"><span class="tag live">Konsep · Siap Dibangun</span><span class="tag">03 / Booking</span></div>
+    <h3>Booking &amp; antrian</h3>
+    <p class="kv"><b>Masalah:</b> pelanggan datang bersamaan, antrian tidak tertib, jadwal bentrok di chat.</p>
+    <p class="kv"><b>Manfaat:</b> pelanggan pilih jam sendiri dan memegang nomor antrian; Anda tahu siapa datang kapan.</p>
+    <ul class="feat"><li>Pilih layanan &amp; jam yang masih kosong</li><li>Nomor antrian otomatis</li><li>Jam terisi langsung tertutup</li></ul>
+    <div class="demo" id="demoBooking">
+      <div class="demo-title"><span>Coba langsung · Pilih jam</span><span>Data contoh</span></div>
+      <div class="field" style="margin-top:0"><label for="bookService">Layanan</label>
+        <select id="bookService"><option>Potong rambut</option><option>Servis motor ringan</option><option>Konsultasi / fitting</option></select></div>
+      <div class="field"><label>Jam tersedia hari ini</label>
+        <div class="chips" id="bookSlots"></div></div>
+      <div class="field"><label for="bookName">Nama Anda</label>
+        <input id="bookName" type="text" placeholder="mis. Budi" autocomplete="off"></div>
+      <button class="btn small" type="button" id="bookTake">Ambil nomor antrian</button>
+      <div class="result" id="bookResult" aria-live="polite"></div>
+    </div>
+    <div class="spacer" style="flex:1"></div>
+    <div class="actions" style="margin-top:1.1rem"><button class="btn small ghost" type="button" data-consult="booking">Konsultasi konsep ini</button></div>
+  </article>
+
+  <!-- 4 STOK & PIUTANG -->
+  <article class="card concept reveal">
+    <div class="meta"><span class="tag live">Konsep · Siap Dibangun</span><span class="tag">04 / Stok &amp; piutang</span></div>
+    <h3>Stok &amp; piutang terpantau</h3>
+    <p class="kv"><b>Masalah:</b> stok habis baru ketahuan saat pelanggan datang; piutang lupa ditagih.</p>
+    <p class="kv"><b>Manfaat:</b> sisa stok dan siapa berutang berapa terlihat dalam satu layar.</p>
+    <ul class="feat"><li>Tambah/kurangi stok sekali ketuk</li><li>Peringatan stok menipis</li><li>Status piutang: belum lunas / lunas</li></ul>
+    <div class="demo" id="demoStok">
+      <div class="demo-title"><span>Coba langsung · Stok</span><span>Data contoh</span></div>
+      <div id="stokList"></div>
+      <div class="demo-title" style="margin-top:1rem"><span>Piutang pelanggan</span><span id="piutangTotal"></span></div>
+      <div id="piutangList"></div>
+    </div>
+    <div class="spacer" style="flex:1"></div>
+    <div class="actions" style="margin-top:1.1rem"><button class="btn small ghost" type="button" data-consult="stok">Konsultasi konsep ini</button></div>
+  </article>
+
+  <!-- 5 LANDING -->
+  <article class="card concept reveal">
+    <div class="meta"><span class="tag live">Konsep · Siap Dibangun</span><span class="tag">05 / Landing page</span></div>
+    <h3>Landing page usaha</h3>
+    <p class="kv"><b>Masalah:</b> usaha hanya dikenal dari mulut ke mulut; calon pelanggan tidak menemukan info resmi.</p>
+    <p class="kv"><b>Manfaat:</b> satu alamat web untuk dibagikan di bio, banner, dan Google — berisi profil, menu/layanan, dan tombol order.</p>
+    <ul class="feat"><li>Cepat dibuka dari HP, rapi di semua layar</li><li>Tombol WhatsApp selalu terlihat</li><li>Siap dibagikan sebagai link pratinjau</li></ul>
+    <div class="demo" id="demoLanding">
+      <div class="demo-title"><span>Mockup hidup · Ketik nama usaha Anda</span><span>Data contoh</span></div>
+      <div class="field" style="margin-top:0"><label for="bizName">Nama usaha</label>
+        <input id="bizName" type="text" value="Kopi Senja Yogyakarta" autocomplete="off"></div>
+      <div class="mock" style="margin-top:.9rem">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="url" id="bizUrl">kopi-senja-yogyakarta.usaha.id</span></div>
+        <div class="mock-body">
+          <p class="biz" id="bizTitle">Kopi Senja Yogyakarta</p>
+          <p class="tagline">Ngopi santai, harga bersahabat. Buka tiap hari 08.00–22.00.</p>
+          <div class="mock-tabs">
+            <button class="chip on" type="button" data-pane="menu">Menu</button>
+            <button class="chip" type="button" data-pane="promo">Promo</button>
+            <button class="chip" type="button" data-pane="lokasi">Lokasi</button>
+          </div>
+          <div class="mock-pane" id="bizPane"></div>
+          <button class="btn small" type="button" id="bizOrder" style="width:100%;justify-content:center">Order via WhatsApp</button>
+          <div class="msg-preview" id="bizMsg" aria-live="polite"></div>
         </div>
       </div>
     </div>
-  </section>
+    <div class="spacer" style="flex:1"></div>
+    <div class="actions" style="margin-top:1.1rem"><button class="btn small ghost" type="button" data-consult="landing">Konsultasi konsep ini</button></div>
+  </article>
 
-  <!-- ===== KEAHLIAN ===== -->
-  <section id="keahlian" class="px-5 py-24 scroll-mt-14 border-t border-zinc-800">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl sm:text-4xl font-bold text-white reveal">Keahlian</h2>
-      <p class="text-zinc-400 mt-2 mb-10 reveal">Yang saya pakai sehari-hari.</p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="card p-5 reveal">
-          <div class="mono text-xs text-orange-300 mb-3">&lt;html5&gt;</div>
-          <h3 class="font-semibold text-white">HTML5</h3>
-          <p class="text-sm text-zinc-400 mt-1">Struktur halaman yang semantik dan mudah diakses.</p>
-        </div>
-        <div class="card p-5 reveal">
-          <div class="mono text-xs text-sky-300 mb-3">{ css3 }</div>
-          <h3 class="font-semibold text-white">CSS3</h3>
-          <p class="text-sm text-zinc-400 mt-1">Layout responsif dengan Flexbox, Grid, dan Tailwind CSS.</p>
-        </div>
-        <div class="card p-5 reveal">
-          <div class="mono text-xs text-yellow-300 mb-3">js()</div>
-          <h3 class="font-semibold text-white">JavaScript</h3>
-          <p class="text-sm text-zinc-400 mt-1">Interaksi DOM, localStorage, dan visualisasi data.</p>
-          <div class="flex flex-wrap gap-1.5 mt-3">
-            <span class="mono text-[11px] px-2 py-0.5 rounded-full border border-zinc-700 text-zinc-300">Camera API</span>
-            <span class="mono text-[11px] px-2 py-0.5 rounded-full border border-zinc-700 text-zinc-300">Geolocation API</span>
-          </div>
-        </div>
-        <div class="card p-5 reveal">
-          <div class="mono text-xs text-violet-300 mb-3">&lt;?php ?&gt;</div>
-          <h3 class="font-semibold text-white">PHP &amp; MySQL</h3>
-          <p class="text-sm text-zinc-400 mt-1">Pengembangan backend, manajemen database relasional, autentikasi, serta pengolahan data dan file upload.</p>
-        </div>
-
-        <!-- Kartu lebar AI-Assisted Coding -->
-        <div class="card p-6 sm:col-span-2 lg:col-span-4 reveal">
-          <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-            <div class="flex-1">
-              <div class="mono text-xs text-cyan-300 mb-3">&gt; ai.assist()</div>
-              <h3 class="font-semibold text-white text-lg">AI-Assisted Coding</h3>
-              <p class="text-sm text-zinc-400 mt-1 max-w-xl">AI saya pakai sebagai partner pengembangan: dari ide ke prototipe yang jalan dalam hitungan jam, lalu hasilnya saya baca, uji, dan rapikan sendiri.</p>
-            </div>
-            <div class="flex flex-wrap gap-2 md:max-w-xs">
-              <span class="mono text-xs px-3 py-1.5 rounded-full border border-zinc-700 text-zinc-200">Prompt Engineering</span>
-              <span class="mono text-xs px-3 py-1.5 rounded-full border border-zinc-700 text-zinc-200">Rapid Prototyping</span>
-            </div>
-          </div>
-        </div>
+  <!-- 6 PAYMENT -->
+  <article class="card concept reveal">
+    <div class="meta"><span class="tag live">Konsep · Siap Dibangun</span><span class="tag">06 / Pembayaran online</span></div>
+    <h3>Pembayaran online (payment gateway)</h3>
+    <p class="kv"><b>Masalah:</b> pelanggan ingin bayar non-tunai, tapi bukti transfer manual rawan palsu dan rekapnya melelahkan.</p>
+    <p class="kv"><b>Manfaat:</b> pelanggan bayar QRIS/e-wallet/VA, status terkonfirmasi otomatis, rekonsiliasi tercatat sendiri.</p>
+    <ul class="feat"><li>QRIS, DANA, OVO, GoPay, ShopeePay, VA bank</li><li>Status menunggu → berhasil secara real-time</li><li>Struk &amp; panel rekonsiliasi otomatis</li></ul>
+    <div class="demo" id="demoPay">
+      <div class="demo-title"><span>Simulasi pembayaran</span><span>Bukan uang asli</span></div>
+      <div class="field" style="margin-top:0"><label>Nominal tagihan contoh</label>
+        <div class="chips" id="payAmounts">
+          <button class="chip" type="button" data-amt="25000">Rp25.000</button>
+          <button class="chip on" type="button" data-amt="75000">Rp75.000</button>
+          <button class="chip" type="button" data-amt="150000">Rp150.000</button>
+        </div></div>
+      <div class="field"><label>Metode pembayaran</label>
+        <div class="pay-methods" id="payMethods">
+          <button class="chip on" type="button" data-method="QRIS">QRIS</button>
+          <button class="chip" type="button" data-method="DANA">DANA</button>
+          <button class="chip" type="button" data-method="OVO">OVO</button>
+          <button class="chip" type="button" data-method="GoPay">GoPay</button>
+          <button class="chip" type="button" data-method="ShopeePay">ShopeePay</button>
+          <button class="chip" type="button" data-method="VA Bank">VA Bank</button>
+        </div></div>
+      <button class="btn small" type="button" id="payNow">Bayar sekarang (simulasi)</button>
+      <div class="result" id="payStatus" aria-live="polite"></div>
+      <div class="msg-preview" id="payReceipt" aria-live="polite"></div>
+      <div class="recon">
+        <div class="demo-title" style="margin-top:1rem"><span>Panel rekonsiliasi</span><span id="reconTotal">Total masuk Rp0</span></div>
+        <div id="reconList"><p class="note" style="margin:0">Belum ada pembayaran simulasi. Selesaikan satu pembayaran di atas, barisnya muncul di sini.</p></div>
       </div>
+      <p class="note">Ini simulasi tampilan: tidak memproses uang asli dan tidak ada form kartu. Integrasi aslinya memakai penyedia pembayaran resmi (mis. Midtrans/Xendit) dengan akun merchant atas nama usaha Anda sendiri, sehingga dana masuk langsung ke rekening usaha.</p>
     </div>
-  </section>
+    <div class="spacer" style="flex:1"></div>
+    <div class="actions" style="margin-top:1.1rem"><button class="btn small ghost" type="button" data-consult="pembayaran">Konsultasi konsep ini</button></div>
+  </article>
 
-  <!-- ===== PROYEK ===== -->
-  <section id="proyek" class="px-5 py-24 scroll-mt-14 border-t border-zinc-800">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl sm:text-4xl font-bold text-white reveal">Proyek Pilihan</h2>
-      <p class="text-zinc-400 mt-2 mb-10 reveal">Beberapa aplikasi yang sudah saya bangun.</p>
+  </div>
+</div></section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+<!-- ============ PROYEK LAINNYA ============ -->
+<section id="proyek-lainnya"><div class="wrap">
+  <p class="eyebrow">Proyek lainnya</p>
+  <h2>Karya lain yang bisa dibuka</h2>
+  <div class="grid2">
+    <article class="card proj reveal">
+      <div class="thumb"><img src="assets/preview-finance.png" alt="Tampilan Smart Finance &amp; Expense Tracker" loading="lazy"></div>
+      <div class="meta"><span class="tag">Aplikasi web</span><span class="tag">Keuangan</span></div>
+      <h3>Smart Finance &amp; Expense Tracker</h3>
+      <p>Pencatat pemasukan dan pengeluaran dengan ringkasan kategori — fondasi yang sama dengan pencatatan otomatis untuk usaha.</p>
+      <div class="spacer"></div>
+      <div class="actions"><a class="btn small ghost" href="finance.html">Buka proyek</a></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="thumb"><img src="assets/preview-prompt.png" alt="Tampilan Interactive AI Prompt Builder" loading="lazy"></div>
+      <div class="meta"><span class="tag">Aplikasi web</span><span class="tag">AI tools</span></div>
+      <h3>Interactive AI Prompt Builder</h3>
+      <p>Alat bantu menyusun prompt AI secara interaktif: pilih tujuan, gaya, dan format, lalu salin hasilnya.</p>
+      <div class="spacer"></div>
+      <div class="actions"><a class="btn small ghost" href="prompt-builder.html">Buka proyek</a></div>
+    </article>
+  </div>
+</div></section>
 
-        <!-- Proyek 1 -->
-        <article class="group card p-5 sm:p-6 lg:col-span-3 reveal">
-          <div class="shot relative aspect-video overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
-            <div class="absolute inset-0 flex items-center justify-center p-4 text-center mono text-sm text-zinc-500">Smart Finance &amp; Expense Tracker</div>
-            <img src="assets/preview-finance.png" alt="Tampilan Smart Finance &amp; Expense Tracker" loading="lazy" class="relative w-full h-full object-cover" onerror="this.remove()">
-          </div>
-          <span class="inline-block mono text-xs px-2.5 py-1 rounded-full border border-emerald-500/40 text-emerald-300 mt-5">Live</span>
-          <h3 class="text-2xl font-bold text-white mt-3">Smart Finance &amp; Expense Tracker</h3>
-          <p class="text-zinc-400 mt-3 leading-relaxed">
-            Aplikasi pencatat keuangan pribadi dengan dashboard saldo, grafik donat pengeluaran per kategori, dan <strong class="text-zinc-200 font-medium">AI Financial Insight</strong> yang membaca rasio pengeluaran terhadap pemasukan lalu memberi saran secara dinamis. Data tersimpan otomatis di browser.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">HTML5</span>
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">Tailwind CSS</span>
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">JavaScript</span>
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">Chart.js</span>
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">LocalStorage</span>
-          </div>
-          <a href="./finance.html" target="_blank" rel="noopener" class="inline-block mt-7 bg-cyan-300 text-zinc-950 font-semibold rounded-lg px-6 py-3 hover:bg-cyan-200 transition-colors">Coba Live Demo</a>
-        </article>
+<!-- ============ TENTANG + PROSES ============ -->
+<section id="tentang"><div class="wrap">
+  <p class="eyebrow">Tentang saya</p>
+  <h2>Lulusan RPL yang fokus ke kebutuhan usaha kecil</h2>
+  <p class="lead">Saya Muhammad Ruyat, lulusan SMK Bina Cendekia Cirebon jurusan Rekayasa Perangkat Lunak, kini berbasis di Yogyakarta.
+  Saya membangun dengan teknologi web modern yang ringan dan murah dirawat, supaya UMKM tidak terbebani biaya server —
+  dan saya mengutamakan tampilan HP, karena di situlah pelanggan dan pemilik usaha benar-benar membuka.</p>
+  <div class="skills" aria-label="Keahlian">
+    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+    <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Next.js</span>
+    <span class="tag">TypeScript</span><span class="tag">Cloudflare</span><span class="tag">Node.js</span>
+  </div>
+  <div class="steps">
+    <article class="card step reveal"><p class="n">1</p><h3>Cerita &amp; kebutuhan</h3>
+      <p>Anda cerita masalah usaha lewat WhatsApp. Saya bantu petakan mana yang paling berdampak dikerjakan dulu.</p></article>
+    <article class="card step reveal"><p class="n">2</p><h3>Rancangan &amp; pratinjau</h3>
+      <p>Saya buat rancangan yang bisa Anda buka dan coba dari HP sebelum dibangun penuh. Revisi di tahap ini gratis dibicarakan.</p></article>
+    <article class="card step reveal"><p class="n">3</p><h3>Bangun &amp; uji bersama</h3>
+      <p>Sistem dibangun, lalu kita uji dengan skenario usaha Anda yang sebenarnya — bukan data karangan.</p></article>
+    <article class="card step reveal"><p class="n">4</p><h3>Live &amp; pendampingan</h3>
+      <p>Setelah live, saya dampingi pemakaian awalnya dan bantu penyesuaian kecil agar benar-benar terpakai tiap hari.</p></article>
+  </div>
+</div></section>
 
-        <!-- Proyek 2 -->
-        <article class="group card p-5 sm:p-6 lg:col-span-2 reveal">
-          <div class="shot relative aspect-video overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
-            <div class="absolute inset-0 flex items-center justify-center p-4 text-center mono text-sm text-zinc-500">Interactive AI Prompt Builder</div>
-            <img src="assets/preview-prompt.png" alt="Tampilan Interactive AI Prompt Builder" loading="lazy" class="relative w-full h-full object-cover" onerror="this.remove()">
-          </div>
-          <span class="inline-block mono text-xs px-2.5 py-1 rounded-full border border-emerald-500/40 text-emerald-300 mt-5">Live</span>
-          <h3 class="text-xl font-bold text-white mt-3">Interactive AI Prompt Builder</h3>
-          <p class="text-zinc-400 mt-3 leading-relaxed text-sm">
-            Eksperimen web untuk menyusun prompt AI secara visual: pilih peran, konteks, dan format keluaran, lalu lihat prompt tersusun langsung dengan indikator kelengkapan dan tombol salin.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">JavaScript</span>
-            <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">Prompt Engineering</span>
-          </div>
-          <a href="./prompt-builder.html" target="_blank" rel="noopener" class="inline-block mt-7 border border-zinc-600 text-white font-semibold rounded-lg px-6 py-3 hover:bg-zinc-800 transition-colors">Coba Live Demo</a>
-        </article>
-
-        <!-- Proyek 3: Portal Absensi (segera hadir) -->
-        <article class="group card p-5 sm:p-6 lg:col-span-5 reveal">
-          <div class="flex flex-col lg:flex-row lg:gap-8">
-            <div class="shot relative aspect-video overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 lg:w-2/5 lg:shrink-0 lg:self-start">
-              <div class="absolute inset-0 flex items-center justify-center p-4 text-center mono text-sm text-zinc-500">Portal Absensi Staff Multi-Cabang</div>
-              <img src="assets/preview-absensi.png" alt="Tampilan Portal Absensi Staff Multi-Cabang" loading="lazy" class="relative w-full h-full object-cover" onerror="this.remove()">
-            </div>
-            <div class="mt-5 lg:mt-0 flex-1">
-              <span class="inline-block mono text-xs px-2.5 py-1 rounded-full border border-emerald-500/40 text-emerald-300">Real Case &middot; Live</span>
-              <h3 class="text-2xl font-bold text-white mt-3">Portal Absensi Staff Multi-Cabang</h3>
-              <p class="text-zinc-400 mt-3 leading-relaxed">
-                Aplikasi absensi karyawan berbasis web yang dibangun untuk operasional bisnis nyata. Dilengkapi validasi foto selfie langsung dari browser, pencatatan multi-cabang, deteksi keterlambatan otomatis, serta Dashboard Admin berproteksi PIN untuk memantau log kehadiran dan ekspor laporan.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-5">
-                <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">PHP</span>
-                <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">MySQL</span>
-                <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">Tailwind CSS</span>
-                <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">JavaScript</span>
-                <span class="mono text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">Camera API</span>
-              </div>
-              <a href="https://absensi.nadasaurus.my.id" target="_blank" rel="noopener" class="inline-block mt-7 bg-cyan-300 text-zinc-950 font-semibold rounded-lg px-6 py-3 hover:bg-cyan-200 transition-colors">Coba Live Demo</a>
-            </div>
-          </div>
-        </article>
+<!-- ============ KONSULTASI ============ -->
+<section id="konsultasi"><div class="wrap">
+  <p class="eyebrow">Konsultasi</p>
+  <h2>Ceritakan kebutuhan usaha Anda</h2>
+  <p class="lead">Pilih kebutuhan, isi singkat, lalu pesan WhatsApp-nya tersusun sendiri. Anda tinggal menekan kirim — tanpa komitmen apa pun.</p>
+  <div class="consult">
+    <div class="card">
+      <p class="data-title" style="margin-bottom:.2rem">1 · Kebutuhan Anda</p>
+      <div class="need-grid" id="needGrid" role="radiogroup" aria-label="Pilih kebutuhan">
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="katalog">Katalog / order WA<small>Jualan online rapi</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="kasir">Kasir / POS<small>Laporan harian otomatis</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="pembayaran">Pembayaran QRIS<small>QRIS, e-wallet, VA</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="booking">Booking / antrian<small>Jadwal pelanggan tertib</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="stok">Stok / piutang<small>Terpantau satu layar</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="landing">Landing page<small>Profil usaha online</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="absensi">Absensi karyawan<small>Kehadiran tercatat</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="otomasi">Otomasi WhatsApp<small>Catat via chat singkat</small></button>
+        <button class="need" type="button" role="radio" aria-checked="false" data-need="bingung">Belum yakin<small>Bantu saya petakan</small></button>
       </div>
+      <p class="data-title" style="margin-top:1.4rem">2 · Tentang usaha Anda</p>
+      <div class="field"><label for="cBiz">Jenis usaha</label>
+        <input id="cBiz" type="text" placeholder="mis. warung kopi, bengkel, toko baju" autocomplete="off"></div>
+      <div class="field"><label for="cName">Nama Anda</label>
+        <input id="cName" type="text" placeholder="mis. Budi" autocomplete="name"></div>
+      <div class="field"><label for="cStory">Ceritanya (opsional)</label>
+        <textarea id="cStory" placeholder="mis. Order masih manual di chat, sering salah catat pas ramai…"></textarea></div>
     </div>
-  </section>
-
-  <!-- ===== KONTAK ===== -->
-  <section id="kontak" class="px-5 py-24 scroll-mt-14 border-t border-zinc-800">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-3xl sm:text-5xl font-bold text-white reveal">Ada proyek? Ayo ngobrol.</h2>
-      <p class="text-zinc-400 mt-4 reveal">Saya terbuka untuk kerja full-time maupun proyek freelance. Kalau usaha Anda butuh website atau aplikasi web, kabari saja.</p>
-
-      <div class="flex flex-wrap justify-center gap-3 mt-9 reveal">
-        <a id="waBtn" href="https://wa.me/6285183226472?text=Halo%20Ruyat,%20saya%20tertarik%20diskusi%20setelah%20melihat%20portofolio%20Anda." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-400 text-zinc-950 font-semibold rounded-lg px-6 py-3 hover:bg-emerald-300 transition-colors">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-          Chat WhatsApp
-        </a>
-        <button id="copyBtn" type="button" class="mono inline-flex items-center gap-3 border border-zinc-700 hover:border-zinc-500 rounded-lg px-5 py-3 text-white transition-colors">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span data-bind="email">muhammadruyat2223@gmail.com</span>
-          <span id="copyLabel" class="text-xs text-cyan-300">Salin</span>
-        </button>
+    <div>
+      <div class="wa-preview">
+        <p class="head">3 · Pratinjau pesan WhatsApp</p>
+        <div class="wa-bubble" id="waPreview" aria-live="polite"></div>
+        <a class="btn" id="waSend" href="https://wa.me/6285183226472" target="_blank" rel="noopener"
+           style="width:100%;justify-content:center;margin-top:1rem">Kirim via WhatsApp</a>
+        <p class="note">Tombol ini membuka WhatsApp ke nomor publik saya, +62 851-8322-6472, dengan pesan di atas sudah terisi. Anda masih bisa mengubahnya sebelum mengirim.</p>
       </div>
-
-      <div class="flex justify-center gap-6 mt-8 text-sm reveal">
-        <a data-bind="github" href="https://github.com/muhammadruyat" target="_blank" rel="noopener" class="hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-cyan-300">GitHub</a>
-        <a data-bind="linkedin" href="https://www.linkedin.com/in/muhammad-ru-yat-01a5ba454/" target="_blank" rel="noopener" class="hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-cyan-300">LinkedIn</a>
-        <a data-bind="mailto" href="mailto:muhammadruyat2223@gmail.com" class="hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-cyan-300">Kirim email</a>
-      </div>
+      <ol class="consult-steps">
+        <li><span class="n">1</span><span>Pilih kebutuhan yang paling terasa masalahnya.</span></li>
+        <li><span class="n">2</span><span>Isi jenis usaha dan nama — cerita singkat membantu saya menyiapkan saran.</span></li>
+        <li><span class="n">3</span><span>Kirim pesannya. Saya balas dengan pertanyaan lanjutan dan usulan langkah pertama.</span></li>
+      </ol>
     </div>
-  </section>
+  </div>
+</div></section>
 </main>
 
-<footer class="relative z-10 border-t border-zinc-800 py-8 text-center text-xs text-zinc-600">
-  &copy; <span id="year"></span> <span data-bind="name">Muhammad Ruyat</span>. Dibuat dengan HTML, Tailwind, dan JavaScript.
-</footer>
-
+<footer><div class="wrap">
+  <p>© <span id="year">2026</span> Muhammad Ruyat — Web developer untuk UMKM, Yogyakarta.</p>
+  <p>
+    <a href="mailto:muhammadruyat2223@gmail.com">Email</a> ·
+    <a href="https://wa.me/6285183226472" target="_blank" rel="noopener">WhatsApp</a> ·
+    <a href="https://github.com/muhammadruyat" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/muhammad-ru-yat-01a5ba454" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</div></footer>
 <script>
-/* =====================================================
-   1. DATA PRIBADI: EDIT BAGIAN INI SAJA
-   ===================================================== */
-const PROFILE = {
-  name: 'Muhammad Ruyat',
-  email: 'muhammadruyat2223@gmail.com',
-  github: 'https://github.com/muhammadruyat',
-  linkedin: 'https://www.linkedin.com/in/muhammad-ru-yat-01a5ba454/',
-  roles: [                          // teks yang diketik otomatis di Hero
-    'Web Developer',
-    'AI-Assisted Programmer',
-    'PHP & MySQL Developer'
-  ]
-};
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var rp=function(n){return "Rp"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#year").textContent=new Date().getFullYear();
 
-/* =====================================================
-   2. ISI DATA PRIBADI KE HALAMAN
-   ===================================================== */
-document.querySelectorAll('[data-bind]').forEach(el => {
-  const key = el.dataset.bind;
-  if (key === 'name') el.textContent = PROFILE.name;
-  if (key === 'email') el.textContent = PROFILE.email;
-  if (key === 'github') el.href = PROFILE.github;
-  if (key === 'linkedin') el.href = PROFILE.linkedin;
-  if (key === 'mailto') el.href = 'mailto:' + PROFILE.email;
-  if (key === 'initials') {
-    const ini = PROFILE.name.split(' ').filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0, 2).toLowerCase();
-    el.textContent = ini || 'dev';
-  }
-});
-document.getElementById('year').textContent = new Date().getFullYear();
+/* reveal */
+if("IntersectionObserver" in window && !reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  $$(".reveal").forEach(function(el){io.observe(el)});
+}else{ $$(".reveal").forEach(function(el){el.classList.add("in")}); }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* =====================================================
-   3. EFEK MENGETIK
-   ===================================================== */
-const typedEl = document.getElementById('typed');
-let roleIndex = 0, charIndex = 0, deleting = false;
-
-function typeLoop() {
-  const current = PROFILE.roles[roleIndex];
-  charIndex += deleting ? -1 : 1;
-  typedEl.textContent = current.slice(0, charIndex);
-
-  let delay = deleting ? 35 : 70;
-  if (!deleting && charIndex === current.length) {
-    deleting = true; delay = 1800;
-  } else if (deleting && charIndex === 0) {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % PROFILE.roles.length;
-    delay = 400;
-  }
-  setTimeout(typeLoop, delay);
-}
-if (reduceMotion) typedEl.textContent = PROFILE.roles[0];
-else typeLoop();
-
-/* =====================================================
-   4. FADE-IN SAAT SCROLL
-   ===================================================== */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
+/* tilt kartu profil */
+var card=$("#profileCard");
+if(card && !reduced && window.matchMedia("(hover:hover)").matches){
+  card.addEventListener("mousemove",function(ev){
+    var r=card.getBoundingClientRect();
+    var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+    card.style.transform="rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg)";
   });
-}, { threshold: 0.12 });
+  card.addEventListener("mouseleave",function(){card.style.transform=""});
+}
 
-document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 70 + 'ms';
-  observer.observe(el);
+/* ---------- mini chat bot WA ---------- */
+var wallets={bri:"BRI",bca:"BCA",bni:"BNI",mandiri:"Mandiri",seabank:"SeaBank",dana:"DANA",ovo:"OVO",
+  gopay:"GoPay",shopeepay:"ShopeePay",tunai:"Tunai",cash:"Tunai",jago:"Jago",bsi:"BSI"};
+function parseAmount(tok){
+  var t=tok.toLowerCase().replace(/^rp/,"");
+  var m=t.match(/^([\d]+(?:[.,][\d]+)?)(rb|ribu|k|jt|juta)?$/);
+  if(!m) return null;
+  var n=parseFloat(m[1].replace(",","."));
+  if(m[2]==="rb"||m[2]==="ribu"||m[2]==="k") n*=1000;
+  else if(m[2]==="jt"||m[2]==="juta") n*=1000000;
+  else if(n<1000) n*=1000; /* 25 -> 25.000 */
+  return Math.round(n);
+}
+function miniReply(text){
+  var parts=text.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  var amt=null,amtIdx=-1,wallet=null;
+  parts.forEach(function(p,i){
+    if(amt===null){var a=parseAmount(p);if(a!==null&&/\d/.test(p)){amt=a;amtIdx=i}}
+    if(wallets[p]) wallet=wallets[p];
+  });
+  if(amt===null) return "Saya belum menemukan nominalnya. Coba format seperti <b>makan 25 bri</b> — keterangan, nominal, lalu akunnya.";
+  var label=parts.filter(function(p,i){return i!==amtIdx&&!wallets[p]}).join(" ")||"catatan";
+  label=label.charAt(0).toUpperCase()+label.slice(1);
+  var income=/gaji|masuk|terima|bonus|penjualan|omzet/.test(label.toLowerCase());
+  return "Tercatat: <b>"+label+" "+rp(amt)+"</b>"+(wallet?" dari "+wallet:"")+
+    (income?" (pemasukan)":" (pengeluaran)")+". Saldo dan laporan bulan ini sudah diperbarui.";
+}
+var chatBody=$("#miniChat");
+function sendMini(text){
+  if(!text.trim())return;
+  var me=document.createElement("div");me.className="bubble me";me.textContent=text;chatBody.appendChild(me);
+  var bot=document.createElement("div");bot.className="bubble bot";bot.innerHTML=miniReply(text);chatBody.appendChild(bot);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+$("#miniChatForm").addEventListener("submit",function(ev){
+  ev.preventDefault();var inp=$("#miniChatInput");sendMini(inp.value);inp.value="";inp.focus();
+});
+$$("[data-try]").forEach(function(b){b.addEventListener("click",function(){sendMini(b.getAttribute("data-try"))})});
+
+/* ---------- 1 katalog ---------- */
+var produk=[{n:"Kopi susu gula aren",p:18000},{n:"Nasi ayam geprek",p:15000},
+  {n:"Es teh manis",p:5000},{n:"Roti bakar cokelat",p:12000}];
+var keranjang=produk.map(function(){return 0});
+var kList=$("#katalogList");
+function renderKatalog(){
+  kList.innerHTML=produk.map(function(it,i){
+    return '<div class="row"><div class="grow">'+it.n+'<span class="sub">'+rp(it.p)+'</span></div>'+
+      '<div class="qty"><button type="button" data-k="-1" data-i="'+i+'" aria-label="Kurangi '+it.n+'">−</button>'+
+      '<output>'+keranjang[i]+'</output>'+
+      '<button type="button" data-k="1" data-i="'+i+'" aria-label="Tambah '+it.n+'">+</button></div></div>';
+  }).join("");
+  var total=produk.reduce(function(s,it,i){return s+it.p*keranjang[i]},0);
+  $("#katalogTotal").textContent=rp(total);
+  return total;
+}
+kList.addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-k]");if(!b)return;
+  var i=+b.getAttribute("data-i");
+  keranjang[i]=Math.max(0,keranjang[i]+ +b.getAttribute("data-k"));
+  renderKatalog();
+});
+renderKatalog();
+$("#katalogCompose").addEventListener("click",function(){
+  var lines=produk.map(function(it,i){return keranjang[i]?("• "+it.n+" × "+keranjang[i]+" = "+rp(it.p*keranjang[i])):null}).filter(Boolean);
+  var box=$("#katalogMsg");box.classList.add("show");
+  if(!lines.length){box.textContent="Keranjang masih kosong — tambah item dulu dengan tombol +, lalu susun pesannya.";return}
+  var total=produk.reduce(function(s,it,i){return s+it.p*keranjang[i]},0);
+  box.textContent="Halo, saya mau order:\n"+lines.join("\n")+"\nTotal: "+rp(total)+"\nTerima kasih.";
 });
 
-/* =====================================================
-   5. TOMBOL SALIN EMAIL
-   ===================================================== */
-const copyBtn = document.getElementById('copyBtn');
-const copyLabel = document.getElementById('copyLabel');
-
-async function copyEmail() {
-  try {
-    await navigator.clipboard.writeText(PROFILE.email);
-  } catch (err) {
-    const ta = document.createElement('textarea');
-    ta.value = PROFILE.email;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-  }
-  copyLabel.textContent = 'Tersalin!';
-  setTimeout(() => (copyLabel.textContent = 'Salin'), 2000);
+/* ---------- 2 kasir ---------- */
+var menu=[{n:"Kopi susu",p:18000},{n:"Americano",p:15000},{n:"Matcha latte",p:20000},
+  {n:"Nasi ayam",p:15000},{n:"Roti bakar",p:12000},{n:"Es teh",p:5000}];
+var cart={},posCount=0,posOmzet=0;
+$("#posGrid").innerHTML=menu.map(function(it,i){
+  return '<button type="button" class="pos-btn" data-pos="'+i+'">'+it.n+'<span>'+rp(it.p)+'</span></button>';
+}).join("");
+function posTotal(){return Object.keys(cart).reduce(function(s,i){return s+menu[i].p*cart[i]},0)}
+function renderPos(){
+  var keys=Object.keys(cart).filter(function(i){return cart[i]>0});
+  $("#posCart").innerHTML=keys.length?keys.map(function(i){
+    return '<div class="row"><div class="grow">'+menu[i].n+' × '+cart[i]+'</div><span class="mono">'+rp(menu[i].p*cart[i])+'</span></div>';
+  }).join(""):'<p class="note" style="margin:0">Belum ada item. Ketuk produk di atas.</p>';
+  $("#posTotal").textContent=rp(posTotal());
 }
-copyBtn.addEventListener('click', copyEmail);
+$("#posGrid").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-pos]");if(!b)return;
+  var i=b.getAttribute("data-pos");cart[i]=(cart[i]||0)+1;renderPos();
+});
+renderPos();
+$$("[data-cash]").forEach(function(b){b.addEventListener("click",function(){$("#posCash").value=b.getAttribute("data-cash")})});
+$("#posExact").addEventListener("click",function(){$("#posCash").value=posTotal()});
+$("#posPay").addEventListener("click",function(){
+  var total=posTotal(),cash=parseFloat($("#posCash").value)||0,res=$("#posResult");
+  res.classList.add("show");
+  if(total===0){res.innerHTML="Keranjang kasir masih kosong — ketuk produk dulu.";return}
+  if(cash<total){res.innerHTML="Uang diterima kurang <b>"+rp(total-cash)+"</b> dari total "+rp(total)+".";return}
+  posCount++;posOmzet+=total;
+  $("#posCount").textContent=posCount;$("#posOmzet").textContent=rp(posOmzet);
+  res.innerHTML="Pembayaran <b>"+rp(total)+"</b> diterima. Kembalian: <b>"+rp(cash-total)+"</b>. Transaksi masuk laporan harian.";
+  cart={};$("#posCash").value="";renderPos();
+});
+
+/* ---------- 3 booking ---------- */
+var slots=["09.00","10.00","11.00","13.00","14.00","15.00","16.00","19.00"];
+var taken={"11.00":true,"15.00":true},pickedSlot=null,queueNo=7;
+function renderSlots(){
+  $("#bookSlots").innerHTML=slots.map(function(s){
+    var dis=taken[s]?" disabled":"";
+    var on=pickedSlot===s?" on":"";
+    return '<button type="button" class="chip'+on+'" data-slot="'+s+'"'+dis+'>'+s+(taken[s]?" · penuh":"")+'</button>';
+  }).join("");
+}
+$("#bookSlots").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-slot]");if(!b||b.disabled)return;
+  pickedSlot=b.getAttribute("data-slot");renderSlots();
+});
+renderSlots();
+$("#bookTake").addEventListener("click",function(){
+  var res=$("#bookResult");res.classList.add("show");
+  var name=$("#bookName").value.trim();
+  if(!pickedSlot){res.innerHTML="Pilih jam yang masih tersedia dulu.";return}
+  if(!name){res.innerHTML="Isi nama Anda dulu, supaya nomor antriannya atas nama siapa jelas.";return}
+  queueNo++;taken[pickedSlot]=true;
+  var no="A-"+String(queueNo).padStart(2,"0");
+  res.innerHTML="Berhasil, <b>"+name.replace(/</g,"&lt;")+"</b>. Nomor antrian Anda <b>"+no+"</b> untuk "+
+    $("#bookService").value+" pukul <b>"+pickedSlot+"</b>. Tunjukkan nomor ini saat datang.";
+  pickedSlot=null;renderSlots();
+});
+
+/* ---------- 4 stok & piutang ---------- */
+var stok=[{n:"Biji kopi arabika 1kg",q:8},{n:"Susu UHT 1L",q:3},{n:"Gula aren cair",q:12},{n:"Cup plastik 16oz",q:2}];
+var piutang=[{n:"Bu Sari — katering",a:250000,lunas:false},{n:"Pak Dedi — titip jual",a:120000,lunas:false},
+  {n:"Mbak Rina — arisan kantor",a:85000,lunas:true}];
+function renderStok(){
+  $("#stokList").innerHTML=stok.map(function(it,i){
+    var badge=it.q===0?'<span class="badge warn">Habis</span>':(it.q<=3?'<span class="badge warn">Menipis</span>':'<span class="badge ok">Aman</span>');
+    return '<div class="row"><div class="grow">'+it.n+'<span class="sub">Sisa '+it.q+'</span></div>'+badge+
+      '<div class="qty"><button type="button" data-s="-1" data-i="'+i+'" aria-label="Kurangi stok '+it.n+'">−</button>'+
+      '<button type="button" data-s="1" data-i="'+i+'" aria-label="Tambah stok '+it.n+'">+</button></div></div>';
+  }).join("");
+  $("#piutangList").innerHTML=piutang.map(function(it,i){
+    return '<div class="row"><div class="grow">'+it.n+'<span class="sub">'+rp(it.a)+'</span></div>'+
+      '<span class="badge '+(it.lunas?"ok":"warn")+'">'+(it.lunas?"Lunas":"Belum lunas")+'</span>'+
+      '<button type="button" class="toggle-btn" data-p="'+i+'">'+(it.lunas?"Batalkan":"Tandai lunas")+'</button></div>';
+  }).join("");
+  var sisa=piutang.reduce(function(s,it){return s+(it.lunas?0:it.a)},0);
+  $("#piutangTotal").textContent="Belum lunas "+rp(sisa);
+}
+$("#demoStok").addEventListener("click",function(ev){
+  var bs=ev.target.closest("button[data-s]"),bp=ev.target.closest("button[data-p]");
+  if(bs){var i=+bs.getAttribute("data-i");stok[i].q=Math.max(0,stok[i].q+ +bs.getAttribute("data-s"));renderStok()}
+  if(bp){var j=+bp.getAttribute("data-p");piutang[j].lunas=!piutang[j].lunas;renderStok()}
+});
+renderStok();
+
+/* ---------- 5 landing mockup ---------- */
+var panes={
+  menu:"<ul><li>Kopi susu gula aren — Rp18.000</li><li>Matcha latte — Rp20.000</li><li>Roti bakar cokelat — Rp12.000</li></ul>",
+  promo:"<p>Beli 2 gratis 1 setiap Jumat. Tunjukkan halaman ini ke kasir.</p>",
+  lokasi:"<p>Jl. Contoh No. 12, Yogyakarta. Buka tiap hari 08.00–22.00, parkir motor tersedia.</p>"
+};
+function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"usaha-anda"}
+function renderBiz(){
+  var name=$("#bizName").value.trim()||"Nama Usaha Anda";
+  $("#bizTitle").textContent=name;
+  $("#bizUrl").textContent=slug(name)+".usaha.id";
+}
+$("#bizName").addEventListener("input",renderBiz);renderBiz();
+$("#bizPane").innerHTML=panes.menu;
+$$("[data-pane]").forEach(function(b){b.addEventListener("click",function(){
+  $$("[data-pane]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  $("#bizPane").innerHTML=panes[b.getAttribute("data-pane")];
+})});
+$("#bizOrder").addEventListener("click",function(){
+  var box=$("#bizMsg");box.classList.add("show");
+  box.textContent="Halo "+($("#bizName").value.trim()||"kak")+", saya mau order. Menu hari ini apa saja yang ready?";
+});
+
+/* ---------- 6 pembayaran simulasi ---------- */
+var payAmt=75000,payMethod="QRIS",recon=[],payBusy=false;
+function chipGroup(id,attr,cb){
+  $(id).addEventListener("click",function(ev){
+    var b=ev.target.closest("button["+attr+"]");if(!b)return;
+    $$("button["+attr+"]",$(id)).forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");cb(b.getAttribute(attr));
+  });
+}
+chipGroup("#payAmounts","data-amt",function(v){payAmt=+v});
+chipGroup("#payMethods","data-method",function(v){payMethod=v});
+$("#payNow").addEventListener("click",function(){
+  if(payBusy)return;payBusy=true;
+  var st=$("#payStatus"),rc=$("#payReceipt");
+  rc.classList.remove("show");st.classList.add("show");
+  st.innerHTML='<span class="spinner"></span>Menunggu pembayaran <b>'+rp(payAmt)+'</b> via <b>'+payMethod+'</b>… (simulasi)';
+  setTimeout(function(){
+    payBusy=false;
+    var id="SIM-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    st.innerHTML="Pembayaran <b>berhasil</b> — "+rp(payAmt)+" via "+payMethod+" terkonfirmasi otomatis. ID: <b>"+id+"</b>";
+    rc.classList.add("show");
+    rc.textContent="Struk WhatsApp (contoh):\nTerima kasih, pembayaran "+rp(payAmt)+" via "+payMethod+" berhasil.\nID transaksi: "+id+"\nPesanan Anda sedang disiapkan.";
+    recon.unshift({id:id,method:payMethod,amt:payAmt});
+    var total=recon.reduce(function(s,r){return s+r.amt},0);
+    $("#reconTotal").textContent="Total masuk "+rp(total);
+    $("#reconList").innerHTML=recon.map(function(r){
+      return '<div class="row"><div class="grow mono">'+r.id+'<span class="sub">'+r.method+' · terkonfirmasi</span></div>'+
+        '<span class="badge ok">Berhasil</span><b class="mono">'+rp(r.amt)+'</b></div>';
+    }).join("");
+  },reduced?150:1300);
+});
+
+/* ---------- konsultasi ---------- */
+var needLabels={
+  katalog:"katalog online / order via WhatsApp",kasir:"kasir (POS) dengan laporan harian",
+  pembayaran:"pembayaran online QRIS/e-wallet/VA",booking:"sistem booking & antrian",
+  stok:"pencatatan stok & piutang",landing:"landing page / website usaha",
+  absensi:"sistem absensi karyawan",otomasi:"otomasi WhatsApp untuk usaha",
+  bingung:"sesuatu untuk usaha saya (belum yakin bentuknya)"
+};
+var pickedNeed=null;
+function renderConsult(){
+  var name=$("#cName").value.trim(),biz=$("#cBiz").value.trim(),story=$("#cStory").value.trim();
+  var lines=["Halo Ruyat, saya "+(name||"…")+(biz?(" dari usaha "+biz):"")+".",
+    "Saya tertarik konsultasi soal "+(pickedNeed?needLabels[pickedNeed]:"kebutuhan usaha saya")+"."];
+  if(story)lines.push("Ceritanya: "+story);
+  lines.push("Boleh dibantu usulkan langkah pertamanya? Terima kasih.");
+  var msg=lines.join("\n");
+  $("#waPreview").textContent=msg;
+  $("#waSend").href="https://wa.me/6285183226472?text="+encodeURIComponent(msg);
+}
+$("#needGrid").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-need]");if(!b)return;
+  pickedNeed=b.getAttribute("data-need");
+  $$("#needGrid .need").forEach(function(x){
+    var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on?"true":"false");
+  });
+  renderConsult();
+});
+["cBiz","cName","cStory"].forEach(function(id){$("#"+id).addEventListener("input",renderConsult)});
+renderConsult();
+/* tombol konsultasi konsep -> pilih kebutuhan terkait */
+$$("[data-consult]").forEach(function(b){b.addEventListener("click",function(){
+  var target=$('#needGrid [data-need="'+b.getAttribute("data-consult")+'"]');
+  if(target)target.click();
+  document.getElementById("konsultasi").scrollIntoView({behavior:reduced?"auto":"smooth"});
+})});
+})();
 </script>
 </body>
 </html>
